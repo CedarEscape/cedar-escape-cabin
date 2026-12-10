@@ -11,7 +11,9 @@
     "db:migrate:local:clay": "wrangler d1 execute cedar-escape-clay --local --file=./migrations/0003_clay_init.sql",
     "db:migrate:remote:clay": "wrangler d1 execute cedar-escape-clay --remote --file=./migrations/0003_clay_init.sql",
     "db:migrate:local:neatpour": "wrangler d1 execute cedar-escape-clay --local --file=./migrations/0004_neatpour_init.sql",
-    "db:migrate:remote:neatpour": "wrangler d1 execute cedar-escape-clay --remote --file=./migrations/0004_neatpour_init.sql"
+    "db:migrate:remote:neatpour": "wrangler d1 execute cedar-escape-clay --remote --file=./migrations/0004_neatpour_init.sql",
+    "db:migrate:local:owner": "wrangler d1 execute cedar-escape-massage --local --file=./migrations/0005_owner_dashboard.sql",
+    "db:migrate:remote:owner": "wrangler d1 execute cedar-escape-massage --remote --file=./migrations/0005_owner_dashboard.sql"
   },
   "devDependencies": {
     "wrangler": "^3"

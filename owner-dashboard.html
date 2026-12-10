@@ -7,372 +7,515 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #FAF6EE;
-    --cream-deep: #F2EBDD;
-    --ink: #2B271F;
-    --forest: #37452F;
-    --forest-deep: #232D1D;
-    --brown: #6E4F37;
-    --taupe: #A9917A;
-    --gold: #C0973F;
-    --gold-bright: #D6B15C;
-    --line: rgba(43,39,31,0.14);
-    --good: #3F6B4A;
-    --warn: #A9552C;
-    --radius: 3px;
+    --forest: #2F4A38; --forest-deep: #1F3326; --gold: #C4A96B; --gold-deep: #A98B4E;
+    --page: #F2EDE0; --card: #FBF8F1; --ink: #2B271F; --muted: #7A7366; --line: rgba(43,39,31,.12);
+    --good: #3F6B4A; --warn: #B4533A; --warn-bg: #F8E4DD; --open: #D9C99C; --sage: #8E9A6B;
+    --shadow: 0 1px 2px rgba(43,39,31,.06), 0 8px 24px rgba(43,39,31,.07);
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 'DM Sans', system-ui, sans-serif; }
+  h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .muted { color: var(--muted); }
+  .svg { width: 1.25em; height: 1.25em; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  header {
-    background: var(--forest-deep);
-    color: var(--cream);
-    padding: 26px 0;
-  }
-  .wordmark {
-    font-family: 'Cinzel', serif;
-    font-size: 17px;
-    letter-spacing: 0.12em;
-    font-weight: 600;
-    color: var(--gold-bright);
-    text-decoration: none;
-  }
-  header .subtitle { font-size: 13px; color: rgba(250,246,238,0.7); margin-top: 4px; }
+  /* ---------- header ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(100deg, var(--forest-deep) 0%, var(--forest) 55%, #3d5b46 100%); }
+  .hero-photo { position: absolute; right: 0; top: 0; height: 100%; width: 52%; object-fit: cover; object-position: 50% 45%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%); mask-image: linear-gradient(to right, transparent 0%, #000 55%); opacity: .95; }
+  .hero-in { position: relative; display: flex; align-items: center; gap: 18px; padding: 26px 20px 62px; max-width: 1180px; margin: 0 auto; flex-wrap: wrap; }
+  .hero .tree { width: 54px; height: 64px; color: #E8DDBF; flex: none; }
+  .hero h1 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.1; letter-spacing: .005em; }
+  .hero h1 span { color: var(--gold); }
+  .hero .tag { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-style: italic; color: #E8E1CD; font-size: clamp(14px, 2vw, 17px); }
+  .hero-tools { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; }
+  button.pill:hover { background: rgba(255,255,255,.22); }
+  .updated { font-size: 12px; color: #D9D3BE; width: 100%; text-align: right; margin-top: 4px; }
 
-  main { padding: 36px 0 80px; }
+  main { margin-top: -44px; position: relative; padding-bottom: 36px; }
+  .card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 24px; }
+  .card > h2 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
+  .card > h2 .svg { color: var(--gold-deep); width: 28px; height: 28px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .banner { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--warn-bg); color: #7A2E1B; font-size: 14px; }
+  .banner.info { background: #EFE8D3; color: #5d4f25; }
 
-  .section { margin-bottom: 44px; }
-  .section-head { margin-bottom: 16px; }
-  .section-head .eyebrow {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 600;
-  }
-  .section-head h2 {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 24px;
-    color: var(--forest-deep);
-    margin: 6px 0 0;
-  }
-  .section-note { font-size: 13px; color: var(--taupe); margin-top: 8px; max-width: 640px; }
+  /* ---------- needs action ---------- */
+  .needs-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .needs-head .count { font: 500 12px 'Cinzel', serif; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; border-left: 1px solid var(--line); padding-left: 16px; }
+  .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .act { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 190px; }
+  .act .a-title { display: flex; gap: 10px; align-items: flex-start; font: 500 18px/1.2 'Playfair Display', serif; }
+  .act .a-title .svg { color: var(--gold-deep); margin-top: 2px; }
+  .act .a-body { font-size: 14px; flex: 1; }
+  .act .a-sub { display: none; }
+  .act .big { font: 500 30px/1.1 'Playfair Display', serif; }
+  .act .btn { margin-top: auto; text-align: center; background: var(--gold); color: #2a2412; font-weight: 700; font-size: 14px; padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); }
+  .act:hover .btn { background: #CDB57B; }
+  .row2 { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .chip { display: inline-block; margin: 6px 0 2px; padding: 4px 10px; border-radius: 6px; background: var(--warn-bg); color: #8A2E18; font-weight: 700; }
+  .allgood { margin-top: 14px; padding: 18px; border-radius: 12px; background: #EAF0E4; color: var(--good); font-weight: 700; display: flex; gap: 10px; align-items: center; }
 
-  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 8px; }
-  @media (max-width: 800px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
-  .stat-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--gold);
-    border-radius: var(--radius);
-    padding: 16px 16px 14px;
-  }
-  .stat-card .label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--taupe); }
-  .stat-card .value { font-size: 26px; font-weight: 700; color: var(--forest-deep); margin-top: 6px; }
-  .stat-card .sub { font-size: 12px; color: #6b6355; margin-top: 4px; }
+  /* ---------- KPI row ---------- */
+  .kpis { display: grid; grid-template-columns: 1.1fr 1.3fr 1.1fr .9fr 1.6fr; gap: 14px; margin: 18px 0; }
+  .kpi { padding: 18px 20px; }
+  .kpi .lab { font: 500 11px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: #4b463b; display: flex; gap: 10px; align-items: center; }
+  .kpi .lab .svg { width: 30px; height: 30px; color: var(--gold-deep); }
+  .kpi .val { font: 600 34px/1.15 'Playfair Display', serif; margin-top: 6px; }
+  .bar { height: 8px; border-radius: 99px; background: #E4DCC8; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; background: var(--forest); border-radius: 99px; }
+  .n60 { display: flex; justify-content: space-between; margin-top: 8px; text-align: center; }
+  .n60 div { flex: 1; border-left: 1px solid var(--line); }
+  .n60 div:first-child { border-left: 0; }
+  .n60 b { display: block; font: 600 26px 'Playfair Display', serif; }
+  .n60 span { font-size: 12px; color: var(--muted); }
 
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  th, td { text-align: left; padding: 11px 14px; font-size: 14px; border-bottom: 1px solid var(--line); }
-  th { font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--taupe); background: var(--cream-deep); }
-  tr:last-child td { border-bottom: none; }
+  /* ---------- main columns ---------- */
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .pace-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 14px 0 6px; font-size: 14px; }
+  .pace-bar { flex: 1; height: 20px; border-radius: 99px; background: #E4DCC8; overflow: hidden; }
+  .pace-bar > i { display: flex; align-items: center; padding-left: 12px; height: 100%; background: var(--forest); color: #fff; font-size: 12px; font-weight: 700; min-width: 48px; }
+  .legend { display: flex; gap: 18px; font-size: 13px; margin: 12px 0 4px; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 250px; padding: 22px 0 0 40px;
+    background: repeating-linear-gradient(to top, transparent 0, transparent 49px, rgba(43,39,31,.08) 49px, rgba(43,39,31,.08) 50px); background-position: 40px 0; background-size: calc(100% - 40px) 100%; background-repeat: no-repeat; }
+  .yax { position: absolute; left: 0; top: 22px; bottom: 0; width: 38px; font-size: 11px; color: var(--muted); display: flex; flex-direction: column-reverse; justify-content: space-between; text-align: right; }
+  .m { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  .m .tgt { position: relative; background: var(--open); border-radius: 3px 3px 0 0; }
+  .m .tgt .tl { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 700; color: #4b463b; white-space: nowrap; }
+  .m .bk { position: absolute; left: 0; right: 0; bottom: 0; background: var(--forest); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px; border-radius: 3px 3px 0 0; overflow: hidden; }
+  .mlab { text-align: center; font-size: 12px; color: #4b463b; padding: 6px 0 2px; }
+  .m.behind .mlab { background: var(--warn-bg); color: #8A2E18; font-weight: 700; border-radius: 4px; }
+  .xrow { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding-left: 40px; }
+  .behind-note { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--warn-bg); color: #8A2E18; font-weight: 500; font-size: 14px; display: flex; gap: 10px; align-items: center; }
+  .behind-note.ok { background: #EAF0E4; color: var(--good); }
+
+  .pw { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; margin-top: 14px; }
+  .pw h3 { font: 700 15px 'DM Sans', sans-serif; margin-bottom: 8px; }
+  .cmp { display: flex; gap: 14px; align-items: flex-end; height: 150px; }
+  .cmp .col { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .cmp .col b { color: var(--ink); font-size: 13px; }
+  .cmp .col i { display: block; border-radius: 3px 3px 0 0; margin: 4px 0; }
+  .diff { align-self: center; padding: 8px 10px; background: var(--warn-bg); color: #8A2E18; border-radius: 8px; font-weight: 700; font-size: 13px; text-align: center; max-width: 92px; }
+  .diff.ok { background: #EAF0E4; color: var(--good); }
+  .donut-wrap { display: flex; gap: 14px; align-items: center; }
+  .donut { width: 112px; height: 112px; border-radius: 50%; position: relative; flex: none; }
+  .donut::after { content: ''; position: absolute; inset: 22px; background: var(--card); border-radius: 50%; }
+  .donut .mid { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+  .donut .mid b { font: 600 26px 'Playfair Display', serif; }
+  .donut .mid span { font-size: 11px; color: var(--muted); }
+  .dleg { font-size: 12.5px; line-height: 1.9; }
+  .dleg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+  .urgent { margin-top: 12px; padding: 10px 14px; background: #E8EDD8; border-radius: 10px; font-size: 14px; display: flex; gap: 10px; align-items: center; }
+  .empty { padding: 20px; border: 1px dashed rgba(43,39,31,.25); border-radius: 10px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  .chan { margin-top: 12px; display: grid; gap: 10px; }
+  .chan .r { display: grid; grid-template-columns: 92px 1fr 28px; gap: 10px; align-items: center; font-size: 14px; }
+  .chan .t { height: 14px; background: transparent; }
+  .chan .t i { display: block; height: 100%; background: var(--open); border-radius: 2px; }
+  .chan .r.top .t i { background: var(--forest); }
+  .chan b { text-align: right; }
+
+  .profit { display: grid; grid-template-columns: .9fr 1.3fr 1fr; gap: 14px; margin-top: 14px; }
+  .rev { position: relative; border-radius: 12px; background: #E9EEDC; padding: 18px; overflow: hidden; min-height: 190px; }
+  .rev .l { font: 500 15px 'Playfair Display', serif; }
+  .rev .v { font: 600 40px/1.1 'Playfair Display', serif; margin-top: 8px; }
+  .rev svg.mtn { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70px; color: #B9C8A8; }
+  .exp h3, .real h3 { font: 700 14px 'DM Sans'; margin-bottom: 6px; }
+  .exp .ex { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; font-size: 13.5px; }
+  .exp .ex span:last-child { color: var(--muted); }
+  .real { border-radius: 12px; background: #EEE7D4; padding: 18px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .real .v { font: 600 34px 'Playfair Display', serif; }
+  .real .await { font: italic 500 17px 'Playfair Display', serif; padding: 10px; background: #F7F2E4; border-radius: 8px; margin: 8px 0; }
+
+  .wl { display: grid; gap: 10px; margin-top: 14px; }
+  .wl details { background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .wl summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 12px 14px; font-weight: 700; }
+  .wl summary::-webkit-details-marker { display: none; }
+  .wl summary .svg { color: var(--gold-deep); }
+  .wl .dot { margin-left: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--good); }
+  .wl .dot.warn { background: #E0A63A; }
+  .wl ul { margin: 0; padding: 0 16px 12px 44px; font-size: 13.5px; color: #4b463b; }
+  .wl li { padding: 3px 0; }
+
+  .taxes { margin-top: 18px; }
+  .tx { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; margin-top: 12px; align-items: center; }
+  .tx .big { font: 600 34px 'Playfair Display', serif; }
+  .tx .sm { font-size: 13px; color: var(--muted); }
+  .csvbtn { display: inline-block; background: var(--forest); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+  .toolbar button { background: #fff; border: 1px solid var(--line); padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--forest); }
+  .toolbar button:hover { background: #F6F1E2; }
+  .foot { text-align: center; margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- dialog ---------- */
+  dialog { border: 0; border-radius: 14px; padding: 0; width: min(760px, 94vw); max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,.35); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(20,28,22,.55); }
+  .dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .dlg-h h2 { font-size: 22px; }
+  .dlg-h button { background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted); }
+  .dlg-b { padding: 18px 22px 22px; overflow: auto; max-height: calc(90vh - 70px); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs button { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 13.5px; }
+  .tabs button.on { background: var(--forest); color: #fff; border-color: var(--forest); }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #4b463b; }
+  input, select, textarea { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid rgba(43,39,31,.25); border-radius: 8px; font: inherit; background: #fff; color: var(--ink); }
+  .primary { background: var(--forest); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; margin-top: 12px; }
+  .ghost { background: #fff; border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; font-size: 12.5px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 14px; }
+  table.t th { text-align: left; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 4px; }
+  table.t td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
   td.num, th.num { text-align: right; }
-  tr.total td { font-weight: 700; background: var(--cream-deep); }
+  .msg { margin-top: 10px; font-size: 13.5px; }
+  .msg.err { color: #8A2E18; }
 
-  .callout {
-    background: var(--cream-deep);
-    border-left: 3px solid var(--gold);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    font-size: 14px;
-    margin-top: 16px;
+  /* ---------- tablet / phone ---------- */
+  @media (max-width: 1020px) {
+    .acts { grid-template-columns: repeat(2, 1fr); }
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    .profit { grid-template-columns: 1fr; }
+    .tx { grid-template-columns: 1fr; }
   }
-  .callout strong { color: var(--forest-deep); }
-
-  .checklist { list-style: none; margin: 0; padding: 0; }
-  .checklist li {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 13px 16px;
-    margin-bottom: 8px;
-    font-size: 14px;
-    display: flex;
-    gap: 10px;
+  @media (max-width: 640px) {
+    .wrap { padding: 0 12px; }
+    .hero-photo { width: 70%; opacity: .55; }
+    .hero-in { padding: 18px 14px 56px; gap: 12px; }
+    .hero .tree { width: 40px; height: 48px; }
+    .hero-tools { margin-left: 0; width: 100%; }
+    .updated { text-align: left; }
+    .card { padding: 16px; border-radius: 12px; }
+    /* Needs Action becomes a compact tap list, like the phone mockup */
+    .acts { grid-template-columns: 1fr; gap: 0; margin-top: 10px; }
+    .act { flex-direction: row; align-items: center; min-height: 0; padding: 12px 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .act .a-body, .act .btn { display: none; }
+    .act .a-sub { display: block; font-size: 13px; color: var(--muted); }
+    .act .a-title { font: 700 15px 'DM Sans', sans-serif; flex: 1; flex-direction: row; align-items: center; }
+    .act .a-title > div { display: flex; flex-direction: column; }
+    .act::after { content: '›'; font-size: 24px; color: var(--muted); }
+    .kpis { grid-template-columns: 1fr; gap: 10px; }
+    .kpi { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+    .kpi .lab { flex-direction: row; min-width: 130px; }
+    .kpi .val { font-size: 28px; margin: 0; }
+    .kpi.goal, .kpi.n60c { display: block; }
+    .chart { gap: 3px; padding-left: 38px; background-position: 38px 0; background-size: calc(100% - 38px) 100%; }
+    .yax { width: 34px; font-size: 10px; }
+    .xrow { gap: 3px; padding-left: 38px; }
+    .mlab { font-size: 10px; padding: 6px 0 2px; }
+    .m .tgt .tl { display: none; }
+    .m .bk { font-size: 0; }
+    .pw { grid-template-columns: 1fr; }
+    .tx .big { font-size: 28px; }
   }
-  .checklist li .n {
-    font-family: 'Cinzel', serif;
-    color: var(--gold);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .howto { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-  .howto h3 { font-size: 14px; margin: 0 0 8px; color: var(--forest-deep); }
-  .howto ol { margin: 0 0 16px; padding-left: 20px; font-size: 13.5px; }
-  .howto ol:last-child { margin-bottom: 0; }
-  .howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 700px) { .howto-grid { grid-template-columns: 1fr; } }
-
-  .log-table input, .log-table td { font-size: 13.5px; }
-  .badge { display: inline-block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
-  .badge.direct { background: rgba(63,107,74,0.12); color: var(--good); }
-  .badge.airbnb { background: rgba(255,90,95,0.12); color: #C13939; }
-  .badge.booking { background: rgba(0,61,124,0.1); color: #003d7c; }
-  .badge.homeaway { background: rgba(0,140,152,0.1); color: #007b87; }
-
-  footer { padding: 24px 0 50px; text-align: center; font-size: 12px; color: var(--taupe); }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a href="index.html" class="wordmark">CEDAR ESCAPE</a>
-    <div class="subtitle">Owner Dashboard — private, not linked from the public site · Data pulled from Hospitable automatically every Monday · <!-- DASHBOARD:TIMESTAMP:START -->Last updated Dec 8, 2026 (auto)<!-- DASHBOARD:TIMESTAMP:END --></div>
+<header class="hero">
+  <img class="hero-photo" src="images/exterior-front.jpg" alt="Front of Cedar Escape at Massanutten" width="1600" height="1067">
+  <div class="hero-in">
+    <svg class="tree" viewBox="0 0 54 64" fill="currentColor" aria-hidden="true"><path d="M27 2 14 22h7L9 40h9L5 58h18v6h8v-6h18L36 40h9L33 22h7z"/></svg>
+    <div>
+      <h1>Cedar Escape <span>Owner Dashboard</span></h1>
+      <p class="tag">Open every morning. See what matters. Act fast.</p>
+    </div>
+    <div class="hero-tools">
+      <span class="pill" id="todayPill"><svg class="svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="todayTxt">Today</span></span>
+      <button class="pill" id="refreshBtn" type="button"><svg class="svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span id="refreshTxt">Refresh now</span></button>
+    </div>
+    <div class="updated" id="updated">Loading…</div>
   </div>
 </header>
 
 <main class="wrap">
-
-  <div class="callout">
-    <strong>Read this first:</strong> the business is brand-new — total sample size across everything below is under a dozen real bookings. Don't over-read any single number yet; watch how these trend as more data comes in. A couple of the "direct" bookings/inquiries were likely you testing the site, not real guests — noted where relevant.
+  <div id="banners"></div>
+  <section class="card" id="needs"></section>
+  <section class="kpis" id="kpis"></section>
+  <div class="cols">
+    <div class="stack">
+      <section class="card" id="pace"></section>
+      <section class="card" id="profit"></section>
+    </div>
+    <div class="stack">
+      <section class="card" id="pricing"></section>
+      <section class="card" id="channels"></section>
+      <section class="card" id="watch"></section>
+    </div>
   </div>
+  <section class="card taxes" id="taxes"></section>
 
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Booking Funnel</div>
-      <h2>Are inquiries turning into bookings?</h2>
-      <p class="section-note">This is almost entirely a Booking.com picture — that's the only channel that reliably generates a separate "inquiry" record before booking in Hospitable's data. Airbnb bookings mostly come through instant "request to book" with no earlier inquiry stage, so they're not part of this funnel number.</p>
-    </div>
-    <!-- DASHBOARD:BOOKING_FUNNEL:START -->
-    <div class="stat-row">
-      <div class="stat-card">
-        <div class="label">Booking.com Inquiries</div>
-        <div class="value">15</div>
-        <div class="sub">all time</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Booking.com Bookings</div>
-        <div class="value">1</div>
-        <div class="sub">accepted reservations</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Est. Conversion Rate</div>
-        <div class="value">~7%</div>
-        <div class="sub">most inquiries did not book</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Direct Inquiries</div>
-        <div class="value">1</div>
-        <div class="sub">6 total direct bookings (not all follow an inquiry)</div>
-      </div>
-    </div>
-    <!-- DASHBOARD:BOOKING_FUNNEL:END -->
-    <div class="callout">
-      <strong>The one concrete, actionable finding:</strong> three separate Booking.com inquiries came in for the exact same Oct 2–4 dates, and only one turned into a reservation. That's a real signal that popular dates get contested and speed/responsiveness likely matters. Worth tracking whether faster responses correlate with winning those contested dates going forward.
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Revenue</div>
-      <h2>What's actually coming in, by channel</h2>
-      <p class="section-note">"Net Revenue" is what's left after each platform's commission is already subtracted — this is the real, apples-to-apples comparison across channels.</p>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Channel</th>
-          <th class="num">Bookings</th>
-          <th class="num">Nights</th>
-          <th class="num">Net Revenue</th>
-          <th class="num">Avg / Booking</th>
-          <th class="num">Effective Fee %</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- DASHBOARD:REVENUE_TABLE:START -->
-        <tr>
-          <td><span class="badge direct">Direct</span></td>
-          <td class="num">6</td>
-          <td class="num">14</td>
-          <td class="num">$3,880.61</td>
-          <td class="num">$646.77</td>
-          <td class="num">~4%</td>
-        </tr>
-        <tr>
-          <td><span class="badge airbnb">Airbnb</span></td>
-          <td class="num">10</td>
-          <td class="num">28</td>
-          <td class="num">$17,502.54</td>
-          <td class="num">$1,750.25</td>
-          <td class="num">~14%</td>
-        </tr>
-        <tr>
-          <td><span class="badge booking">Booking.com</span></td>
-          <td class="num">1</td>
-          <td class="num">3</td>
-          <td class="num">$2,292.48</td>
-          <td class="num">$2,292.48</td>
-          <td class="num">~15%</td>
-        </tr>
-        <tr>
-          <td><span class="badge homeaway">VRBO</span></td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">—</td>
-          <td class="num">—</td>
-          <td class="num">—</td>
-        </tr>
-        <tr class="total">
-          <td>Total</td>
-          <td class="num">17</td>
-          <td class="num">45</td>
-          <td class="num">$23,675.63</td>
-          <td class="num">$1,392.68</td>
-          <td class="num">—</td>
-        </tr>
-        <!-- DASHBOARD:REVENUE_TABLE:END -->
-      </tbody>
-    </table>
-    <p class="section-note">*Direct's average can look lower if a promo code was heavily discounted on a given booking — check the code before reading too much into a low direct average. The "Effective Fee %" column is the real comparison: it's what each platform actually keeps, calculated straight from your own numbers, not their advertised rate.</p>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Guests</div>
-      <h2>Who's actually staying, and are they coming back</h2>
-    </div>
-    <!-- DASHBOARD:GUEST_STATS:START -->
-    <div class="stat-row">
-      <div class="stat-card">
-        <div class="label">Total Real Bookings</div>
-        <div class="value">17</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Total Nights Booked</div>
-        <div class="value">45</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Avg Group Size</div>
-        <div class="value">6.82</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Repeat Direct Guests</div>
-        <div class="value">1</div>
-        <div class="sub">guests who booked direct more than once</div>
-      </div>
-    </div>
-    <!-- DASHBOARD:GUEST_STATS:END -->
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Reviews</div>
-      <h2>Your biggest growth lever right now</h2>
-    </div>
-    <div class="stat-row">
-      <div class="stat-card">
-        <div class="label">Direct / Hospitable</div>
-        <!-- DASHBOARD:DIRECT_REVIEWS:START --><div class="value">8</div><!-- DASHBOARD:DIRECT_REVIEWS:END -->
-        <div class="sub">confirmed in Hospitable's own dashboard — the API currently lags behind by 1, so the weekly auto-sync may show this as 1 until that closes</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Google Reviews</div>
-        <div class="value">2</div>
-        <div class="sub">owner-reported — no API access to verify</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Total Reported</div>
-        <div class="value">4</div>
-        <div class="sub">2 Google + 2 direct, per owner</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Average Rating</div>
-        <div class="value">5.0</div>
-      </div>
-    </div>
-    <p class="section-note">Google review count is self-reported since there's no API access into your Business Profile — I'll update this whenever you tell me the current count. The direct/Hospitable number is the one I can verify automatically; if you're seeing 2 there too, it just hasn't synced into Hospitable's API yet.</p>
-    <div class="callout">Both Airbnb and Booking.com's search ranking algorithms favor listings with more (and more recent) reviews. At only 4 reviews total, you're still in the phase where every single one meaningfully moves your visibility. The share-your-stay page and CANTWAIT10 flow exist specifically to accelerate this — and it's already working.</div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Visibility</div>
-      <h2>How often are you actually being shown?</h2>
-      <p class="section-note">This is the one piece I genuinely cannot pull automatically — Airbnb and Booking.com don't expose search impressions/views through any API, only inside their own dashboards. Check these periodically and log the numbers below.</p>
-    </div>
-    <div class="howto-grid">
-      <div class="howto">
-        <h3>Airbnb — where to check</h3>
-        <ol>
-          <li>Log into Airbnb, go to your listing</li>
-          <li>Click <strong>Insights</strong> (left menu, under your listing)</li>
-          <li>Note: Search appearances, Page views, and Booking conversion rate for the trailing 30 days</li>
-        </ol>
-      </div>
-      <div class="howto">
-        <h3>Booking.com — where to check</h3>
-        <ol>
-          <li>Log into the Booking.com Extranet</li>
-          <li>Go to <strong>Analytics</strong> in the left sidebar</li>
-          <li>Note: Impressions, Page views, and your Genius/ranking tier status</li>
-        </ol>
-      </div>
-    </div>
-    <table style="margin-top:16px;">
-      <thead>
-        <tr>
-          <th>Date Checked</th>
-          <th>Channel</th>
-          <th class="num">Impressions</th>
-          <th class="num">Views</th>
-          <th class="num">Booking Conv. %</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td colspan="5" style="text-align:center;color:var(--taupe);font-style:italic;">No numbers logged yet — tell me what you see and I'll add it here.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div class="eyebrow">Action Plan</div>
-      <h2>Concrete levers to increase visibility</h2>
-      <p class="section-note">These are the factors Airbnb and Booking.com's own ranking algorithms are documented to reward. Not guesses — this is what actually moves the "how often are we shown" number.</p>
-    </div>
-    <ul class="checklist">
-      <li><span class="n">1</span> Respond to every inquiry fast — under an hour if possible. Both platforms factor response time directly into ranking, and the Oct 2–4 triple-inquiry above suggests speed may already be costing you contested dates.</li>
-      <li><span class="n">2</span> Keep the calendar wide open and accurate. Blocked/stale dates reduce how often you're surfaced in search.</li>
-      <li><span class="n">3</span> Turn on Instant Book wherever you're comfortable. Both algorithms favor frictionless booking.</li>
-      <li><span class="n">4</span> Actively request a review after every single stay. You're at 1 review — this is the highest-leverage action available right now.</li>
-      <li><span class="n">5</span> Respond publicly to every review (even the great one you have). Engagement signals matter to ranking and to future guests reading it.</li>
-      <li><span class="n">6</span> Re-check pricing against comparable Massanutten listings for weeks with low inquiry volume — underpricing and overpricing both suppress visibility differently (overpriced = filtered out of searches with a budget; underpriced = you sell out and stop appearing at all).</li>
-      <li><span class="n">7</span> Keep listing content (photos, description, amenities) fully filled out on every platform — incomplete listings are down-ranked on both Airbnb and Booking.com.</li>
-    </ul>
-  </section>
-
+  <div class="toolbar">
+    <button type="button" data-open="expenses">Expenses</button>
+    <button type="button" data-open="recurring">Recurring</button>
+    <button type="button" data-open="pricelog">Price log</button>
+    <button type="button" data-open="import">Import CSV</button>
+    <button type="button" data-open="settings">Goals &amp; settings</button>
+  </div>
+  <p class="foot">Read-only view of Hospitable. This page never changes bookings, prices, calendars or discounts.</p>
 </main>
 
-<footer>
-  <span>Cedar Escape · Internal use only</span>
-</footer>
+<dialog id="dlg"><div class="dlg-h"><h2 id="dlgTitle"></h2><button type="button" id="dlgClose" aria-label="Close">×</button></div><div class="dlg-b" id="dlgBody"></div></dialog>
 
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search).has('demo') ? '?demo=1' : '';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const k = (n) => '$' + (n / 1000).toFixed(n % 1000 === 0 ? 1 : 1) + 'K';
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dShort = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
+  const dLong = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  const rangeLabel = (a, b) => `${dShort(a)}–${+b.slice(8)}`;
+  const I = {
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
+    tag: '<path d="M3 12 12 3h8v8l-9 9z"/><circle cx="16" cy="8" r="1.3"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    bed: '<path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V7h4v2"/>',
+    coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    goal: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    bag: '<path d="M7 7h10l1 13H6zM9 7a3 3 0 0 1 6 0"/><path d="M12 11v5M10.5 12.5c0-.8.7-1 1.5-1s1.5.3 1.5 1-.7 1-1.5 1-1.5.3-1.5 1 .7 1 1.5 1 1.5-.2 1.5-1"/>',
+    chart: '<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>',
+    clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.5 1 .5 1.6v.5h6v-.5c0-.6 0-1.2.5-1.6A6 6 0 0 0 12 3z"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  };
+  const ic = (n) => `<svg class="svg" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+  async function api(path, opts = {}) {
+    const sep = path.includes('?') ? '&' : '?';
+    const res = await fetch(path + (Q ? sep + 'demo=1' : ''), { credentials: 'same-origin', ...opts, headers: { ...(opts.body && !opts.raw ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) } });
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.includes('json') ? await res.json() : await res.text();
+    if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+    return data;
+  }
+
+  let S = null;
+
+  function render(s) {
+    S = s;
+    $('todayTxt').textContent = 'Today · ' + dLong(s.today).replace(',', ',');
+    const t = s.fetchedAt ? new Date(s.fetchedAt).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—';
+    $('updated').textContent = `Last updated ${t} ET · refreshes weekday mornings`;
+    const b = [];
+    if (s.meta.demo) b.push('<div class="banner info"><b>Sample data.</b> This is a layout preview, not your real numbers.</div>');
+    if (s.meta.warning) b.push(`<div class="banner">${esc(s.meta.warning)}</div>`);
+    if (!s.meta.dbReady) b.push('<div class="banner">Expenses, goals and the price log are not set up yet (database tables missing). Everything else works; see the setup steps.</div>');
+    const errs = Object.entries(s.meta.errors || {});
+    if (errs.length) b.push(`<div class="banner info">Some Hospitable details are unavailable right now: ${errs.map(([k2]) => esc(k2)).join(', ')}.</div>`);
+    $('banners').innerHTML = b.join('');
+    needs(s); kpis(s); pace(s); pricing(s); channels(s); profit(s); watch(s); taxes(s);
+  }
+
+  function needs(s) {
+    const A = s.actions;
+    const cards = A.map((a) => {
+      if (a.id === 'pricing') { const p = a.pricing; return act(a.link, 'tag', `Review pricing — ${rangeLabel(p.stayFrom, p.stayTo)} weekend is high`, `<div class="row2"><span>Your price (${dShort(p.stayFrom)}–${+p.stayTo.slice(8)})</span><b>${money(p.mine)}</b></div><div class="row2"><span>Similar homes median</span><b>${money(p.comp)}</b></div><span class="chip">+${money(p.diff)} / +${p.pct}%</span> <span class="muted">May be overpriced.</span>`, `${money(p.diff)} (${p.pct}%) above similar homes`, 'Review &amp; adjust pricing →'); }
+      if (a.id === 'open') return act(a.link, 'cal', 'Fill open nights', `<div class="big">${a.open} open night${a.open === 1 ? '' : 's'}</div><div>in the next 60 days.</div>`, `${a.open} open nights`, 'Find ways to fill nights →');
+      if (a.id === 'gaps') return act(a.link, 'bed', 'Fix unbookable gaps', `<div class="big">${a.nights} night${a.nights === 1 ? '' : 's'}</div><div>that can’t be booked (e.g., 1–2 night gaps${a.blockedNights ? ', blocked days' : ''}).</div>`, `${a.nights} night${a.nights === 1 ? '' : 's'}`, 'Review &amp; fix gaps →');
+      if (a.id === 'discounts') return act(a.link, 'coins', 'Audit discounts', `<div class="big">${money(a.discounts.total)}</div><div>in discounts since ${dShort(a.since)}${a.discounts.topPlatform ? `, mostly ${esc(a.discounts.topPlatform)} promotions and pricing tools` : ''}.</div>`, `${money(a.discounts.total)} in discounts`, 'Review discount settings →');
+      return '';
+    }).join('');
+    $('needs').innerHTML = `<div class="needs-head"><h2>${ic('bell')} Needs Action</h2><span class="count">${A.length ? `${A.length} quick action${A.length > 1 ? 's' : ''} to keep revenue on track` : ''}</span></div>` +
+      (A.length ? `<div class="acts">${cards}</div>` : `<div class="allgood">${ic('check')} All on target — nothing needs your attention right now.</div>`);
+  }
+  const act = (link, icon, title, body, sub, btn) => `<a class="act" href="${esc(link)}" target="_blank" rel="noopener"><div class="a-title">${ic(icon)}<div><span>${title}</span><span class="a-sub">${sub}</span></div></div><div class="a-body">${body}</div><span class="btn">${btn}</span></a>`;
+
+  function kpis(s) {
+    const K = s.kpis, y = s.pace.year, r = K.rating, n = K.next60;
+    $('kpis').innerHTML = `
+      <div class="card kpi"><div class="lab">${ic('bag')}<span>${y} booked<br>so far</span></div><div class="val">${money(K.booked)}</div></div>
+      <div class="card kpi goal"><div class="lab">${ic('goal')}<span>Progress to goal</span></div><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="val">${K.goalPct}%</div><div class="muted" style="text-align:right;font-size:12.5px">of ${money(K.goal)} goal<br>Stretch goal ${money(K.stretch)}</div></div><div class="bar"><i style="width:${Math.min(100, K.goalPct)}%"></i></div></div>
+      <div class="card kpi"><div class="lab">${ic('bed')}<span>Avg. kept per<br>booked night</span></div><div class="val">${money(K.avgKept)}</div></div>
+      <div class="card kpi"><div class="lab">${ic('star')}<span>Guest rating</span></div><div><div class="val">${r.avg ? r.avg.toFixed(1) : '—'}</div><div class="muted" style="font-size:12.5px">(${r.count} review${r.count === 1 ? '' : 's'})</div></div></div>
+      <div class="card kpi n60c"><div class="lab">${ic('cal')}<span>Next 60 days</span></div><div class="n60"><div><b>${n.booked}</b><span>Booked</span></div><div><b>${n.open}</b><span>Open</span></div><div><b>${n.unbookable}</b><span>Unbookable</span></div></div></div>`;
+  }
+
+  function pace(s) {
+    const P = s.pace, K = s.kpis;
+    const max = Math.max(1000, ...P.months.map((m) => Math.max(m.target, m.booked)));
+    const top = Math.ceil(max / 2000) * 2000, steps = top / 2000;
+    const yax = Array.from({ length: steps + 1 }, (_, i) => `<span>${i ? '$' + i * 2 + 'K' : '$0'}</span>`).join('');
+    const H = 228;
+    const bars = P.months.map((m) => {
+      const th = (m.target / top) * H, bh = Math.min((m.booked / top) * H, Math.max(th, (m.booked / top) * H));
+      return `<div class="m ${m.behind ? 'behind' : ''}"><div class="tgt" style="height:${th}px"><span class="tl">${m.target ? k(m.target) : ''}</span>${m.booked > 0 ? `<div class="bk" style="height:${bh}px">${m.booked >= 700 ? k(m.booked) : ''}</div>` : ''}</div></div>`;
+    }).join('');
+    const labs = P.months.map((m) => `<div class="m ${m.behind ? 'behind' : ''}"><div class="mlab">${MON[m.month - 1]}</div></div>`).join('');
+    $('pace').innerHTML = `
+      <h2>${ic('chart')}<span>Revenue Pace <span class="muted serif" style="font-size:20px">— ${P.year} Goal Tracker</span></span></h2>
+      <p class="sub">${money(K.booked)} booked, ${K.goalPct}% of ${money(K.goal)} goal (stretch: ${money(K.stretch)})</p>
+      <div class="pace-top"><div class="pace-bar"><i style="width:${Math.max(3, Math.min(100, K.goalPct))}%">${K.goalPct}%</i></div><div style="text-align:right;white-space:nowrap">${money(K.booked)} / ${money(K.goal)}<br><span class="muted" style="font-size:12.5px">(Stretch: ${money(K.stretch)})</span></div></div>
+      <div class="legend"><span><i style="background:var(--forest)"></i>Booked</span><span><i style="background:var(--open)"></i>Monthly target</span></div>
+      <div class="chart" style="height:${H + 22}px"><div class="yax" style="height:${H}px">${yax}</div>${bars}</div>
+      <div class="xrow">${labs}</div>
+      <div class="behind-note ${P.behindLabel ? '' : 'ok'}">${ic(P.behindLabel ? 'trend' : 'check')}<span>${P.behindLabel ? `<b>${esc(P.behindLabel)}</b> Focus on filling open nights and adjusting pricing.` : '<b>On pace.</b> No month is behind its typical pace.'}</span></div>`;
+  }
+
+  function pricing(s) {
+    const p = s.pricing, o = s.outlook, tot = o.total || 1;
+    const pb = Math.round((o.booked / tot) * 100), po = Math.round((o.open / tot) * 100), pu = Math.max(0, 100 - pb - po);
+    const grad = `conic-gradient(var(--forest) 0 ${pb}%, var(--open) ${pb}% ${pb + po}%, #C9694F ${pb + po}% 100%)`;
+    let left;
+    if (!p) left = '<div class="empty">No weekend price logged yet. Add your price and the similar-homes median in <b>Price log</b>.</div>';
+    else {
+      const mx = Math.max(p.mine, p.comp);
+      left = `<div class="cmp"><div class="col"><b>${money(p.mine)}</b><i style="height:${(p.mine / mx) * 100}px;background:var(--forest)"></i>Cedar Escape<br>(Airbnb)</div><div class="col"><b>${money(p.comp)}</b><i style="height:${(p.comp / mx) * 100}px;background:var(--open)"></i>Similar Homes<br>(Median)</div><div class="diff ${p.over ? '' : 'ok'}">${p.diff >= 0 ? '+' : '-'}${money(Math.abs(p.diff))}<br>(${p.pct >= 0 ? '+' : ''}${p.pct}%)<br><span style="font-weight:500">${p.over ? 'May be overpriced.' : p.under ? 'May be underpriced.' : 'In line.'}</span></div></div>`;
+    }
+    $('pricing').innerHTML = `
+      <h2>${ic('tag')} Pricing &amp; Occupancy Watch</h2>
+      <div class="pw"><div><h3>${p ? rangeLabel(p.stayFrom, p.stayTo) + ': ' : ''}Comp Pricing</h3>${left}</div>
+      <div><h3>Next 60 Days Occupancy</h3><div class="donut-wrap"><div class="donut" style="background:${grad}"><div class="mid"><b>${o.total}</b><span>nights</span></div></div>
+      <div class="dleg"><div><i style="background:var(--forest)"></i>${o.booked} Booked (${pb}%)</div><div><i style="background:var(--open)"></i>${o.open} Open (${po}%)</div><div><i style="background:#C9694F"></i>${o.unbookable} Unbookable (${pu}%)</div></div></div></div></div>
+      <div class="urgent">${ic('bulb')}<span><b>Most urgent:</b> ${urgent(s)}</span></div>`;
+  }
+  function urgent(s) {
+    const o = s.outlook;
+    if (s.pricing && s.pricing.over) return `your ${rangeLabel(s.pricing.stayFrom, s.pricing.stayTo)} weekend is priced ${s.pricing.pct}% above similar homes.`;
+    if (o.unbookable > 0 && o.open > 0) return 'reduce friction on open and <b>unbookable</b> dates.';
+    if (o.open > 0) return `${o.open} open nights in the next 60 days — look for ways to fill them.`;
+    return 'nothing urgent — the next 60 days look healthy.';
+  }
+
+  function channels(s) {
+    const C = s.channels, mx = Math.max(1, ...C.map((c) => c.stays));
+    $('channels').innerHTML = `<h2>${ic('bed')} Channel Mix</h2><p class="sub">Stays since ${dShort(s.settings.channel_since)}, ${s.settings.channel_since.slice(0, 4)}</p>` +
+      (C.length ? `<div class="chan">${C.map((c, i) => `<div class="r ${i === 0 ? 'top' : ''}"><span>${esc(c.channel)}</span><div class="t"><i style="width:${(c.stays / mx) * 100}%"></i></div><b>${c.stays}</b></div>`).join('')}</div>` : '<div class="empty" style="margin-top:12px">No stays in this period yet.</div>');
+  }
+
+  function profit(s) {
+    const P = s.profit;
+    const ex = P.categories.map((c) => `<div class="ex"><span>${esc(c.category)}</span><span>${c.total ? money(c.total) : '—'}</span></div>`).join('');
+    $('profit').innerHTML = `<h2>${ic('coins')} Profit Snapshot</h2><p class="sub">See your real profit, not just revenue.</p>
+      <div class="profit">
+        <div class="rev"><div class="l">Revenue YTD<br><span class="muted" style="font-size:12.5px;font-family:'DM Sans'">stays to date, after fees</span></div><div class="v">${money(P.revenueYtd)}</div>
+          <svg class="mtn" viewBox="0 0 300 70" preserveAspectRatio="none" fill="currentColor"><path d="M0 70V48l40-26 34 24 44-34 50 40 40-22 50 28 42-20v32z"/></svg></div>
+        <div class="exp"><h3>Expenses <span class="muted" style="font-weight:400;font-size:11.5px">${P.hasExpenses ? `(${P.year} to date)` : '(add in Expenses)'}</span></h3>${ex}</div>
+        <div class="real"><h3>Estimated Real Profit</h3>${P.hasExpenses ? `<div class="v" style="color:${P.realProfit < 0 ? 'var(--warn)' : 'var(--forest)'}">${money(P.realProfit)}</div><div class="muted" style="font-size:12.5px">${money(P.revenueYtd)} revenue − ${money(P.expenseTotal)} expenses</div>` : `<div class="await">Awaiting expenses</div><div class="muted" style="font-size:13px">Add or import your expenses and your true profit appears here.</div>`}</div>
+      </div>`;
+  }
+
+  function watch(s) {
+    const W = s.watchlist, ag = s.meta.errors && s.meta.errors.agreements;
+    const li = (items, f) => items.length ? `<ul>${items.map(f).join('')}</ul>` : '';
+    const paper = ag ? '<ul><li>Paperwork check is unavailable right now.</li></ul>' : (li(W.paperwork, (r) => `<li>${esc(r.guest)} · checks in ${dShort(r.checkIn)} (${esc(r.channel)}) — ${esc(r.doc)} unsigned</li>`) || '<ul><li>All upcoming guests have signed.</li></ul>');
+    const checkins = li(W.checkins, (r) => `<li>${dShort(r.checkIn)} — ${esc(r.guest)}, ${r.nights} night${r.nights === 1 ? '' : 's'}, ${r.guests} guests (${esc(r.channel)})</li>`) || '<ul><li>No check-ins in the next 14 days.</li></ul>';
+    const disc = W.discountReview.count ? `<ul><li>${W.discountReview.count} stays booked since ${dShort(s.settings.discount_since)} used discounts totaling ${money(W.discountReview.total)}. Check which rules apply.</li></ul>` : '<ul><li>No discounts applied recently.</li></ul>';
+    $('watch').innerHTML = `<h2>${ic('clip')} Today’s Watchlist</h2><p class="sub">Catch issues early and keep stays smooth.</p><div class="wl">
+      <details><summary>${ic('clip')}Missing guest paperwork <span class="dot ${W.paperwork.length ? 'warn' : ''}"></span></summary>${paper}</details>
+      <details><summary>${ic('bed')}Upcoming check-ins <span class="dot ${W.checkins.length ? 'warn' : ''}"></span></summary>${checkins}</details>
+      <details><summary>${ic('tag')}Discount rules to review <span class="dot ${W.discountReview.count ? 'warn' : ''}"></span></summary>${disc}</details></div>`;
+  }
+
+  function taxes(s) {
+    const T = s.taxes;
+    $('taxes').innerHTML = `<h2>${ic('bag')} Small Taxes</h2><p class="sub">Lodging tax you collected and remit yourself (Direct, Vrbo, Booking.com), plus personal-use days.</p>
+      <div class="tx">
+        <div><div class="sm">Lodging tax collected, ${T.year}</div><div class="big">${money(T.collected)}</div><div class="sm">${T.byChannel.length ? T.byChannel.map((c) => `${esc(c.channel)} ${money(c.collected)}`).join(' · ') : 'None collected yet'}</div></div>
+        <div><div class="sm">Personal-use days (limit: 14 days or 10% of rental days)</div><div class="big">${T.personalDays} <span class="muted" style="font-size:18px">of ${T.personalLimit}</span></div><div class="bar"><i style="width:${T.personalPct}%;background:${T.personalPct >= 100 ? 'var(--warn)' : 'var(--forest)'}"></i></div><div class="sm" style="margin-top:4px">${T.rentalDays} rental days booked in ${T.year}</div></div>
+        <div><a class="csvbtn" href="/api/owner/export?kind=taxes&year=${T.year}${Q ? '&demo=1' : ''}">Download ${T.year} CSV</a></div>
+      </div>`;
+  }
+
+  /* ---------------- dialogs: settings, expenses, recurring, price log, import ---------------- */
+  const dlg = $('dlg');
+  const CATS = ['Mortgage','HOA','Utilities / Internet','Insurance','Cleaning','Supplies','Repairs / Hot Tub Service','Software','Taxes & Fees','Other'];
+  const catOpts = (sel) => CATS.map((c) => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const today = () => (S && S.today) || new Date().toISOString().slice(0, 10);
+  const open = (title, html) => { $('dlgTitle').textContent = title; $('dlgBody').innerHTML = html; if (!dlg.open) dlg.showModal(); };
+  const say = (t, err) => { const m = $('dlgMsg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); } };
+
+  async function showSettings() {
+    const st = (await api('/api/owner/settings'));
+    open('Goals & settings', `<div class="fgrid">
+      <label>Goal year<input id="s_year" type="number" value="${st.goal_year}"></label>
+      <label>Goal ($)<input id="s_goal" type="number" value="${st.goal}"></label>
+      <label>Stretch goal ($)<input id="s_stretch" type="number" value="${st.stretch}"></label>
+      <label>Overpriced if above comps by (%)<input id="s_thr" type="number" value="${st.comp_threshold_pct}"></label>
+      <label>Cleaning cost per turnover ($, 0 = off)<input id="s_clean" type="number" value="${st.cleaning_cost}"></label>
+      <label>Channel mix since<input id="s_chan" type="date" value="${st.channel_since}"></label>
+      <label>Discounts since<input id="s_disc" type="date" value="${st.discount_since}"></label></div>
+      <h3 style="margin:16px 0 6px;font-size:16px">Monthly targets ($)</h3><div class="fgrid">${st.targets.map((t, i) => `<label>${MON[i]}<input class="s_t" type="number" value="${t}"></label>`).join('')}</div>
+      <h3 style="margin:16px 0 6px;font-size:16px">Where the buttons go</h3><div class="fgrid" style="grid-template-columns:1fr">
+      <label>Calendar page<input id="s_l1" value="${esc(st.links.calendar)}"></label><label>Pricing page<input id="s_l2" value="${esc(st.links.pricing)}"></label><label>Discount settings page<input id="s_l3" value="${esc(st.links.discounts)}"></label></div>
+      <button class="primary" id="s_save" type="button">Save settings</button><div id="dlgMsg" class="msg"></div>`);
+    $('s_save').onclick = async () => {
+      try {
+        await api('/api/owner/settings', { method: 'PUT', body: JSON.stringify({ goal_year: +$('s_year').value, goal: +$('s_goal').value, stretch: +$('s_stretch').value, comp_threshold_pct: +$('s_thr').value, cleaning_cost: +$('s_clean').value, channel_since: $('s_chan').value, discount_since: $('s_disc').value, targets: [...document.querySelectorAll('.s_t')].map((i) => +i.value), links: { calendar: $('s_l1').value, pricing: $('s_l2').value, discounts: $('s_l3').value } }) });
+        say('Saved.'); load(false);
+      } catch (e) { say(e.message, true); }
+    };
+  }
+
+  async function showExpenses() {
+    const { expenses } = await api('/api/owner/expenses');
+    open('Expenses', `<div class="fgrid"><label>Date<input id="e_date" type="date" value="${today()}"></label><label>Category<select id="e_cat">${catOpts()}</select></label><label>Description<input id="e_desc"></label><label>Amount ($)<input id="e_amt" type="number" step="0.01"></label></div>
+      <input type="hidden" id="e_id"><button class="primary" id="e_save" type="button">Add expense</button> <button class="ghost" id="e_cancel" type="button" style="display:none">Cancel edit</button><div id="dlgMsg" class="msg"></div>
+      <table class="t"><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th></th></tr>${expenses.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.description)}</td><td class="num">${money(e.amount_cents / 100)}</td><td class="num"><button class="ghost" data-edit="${e.id}">Edit</button> <button class="ghost" data-del="${e.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No expenses yet.</td></tr>'}</table>`);
+    const form = () => ({ date: $('e_date').value, category: $('e_cat').value, description: $('e_desc').value, amount: $('e_amt').value });
+    $('e_save').onclick = async () => { try { const id = $('e_id').value; await api('/api/owner/expenses' + (id ? `?id=${id}` : ''), { method: id ? 'PUT' : 'POST', body: JSON.stringify(form()) }); await showExpenses(); load(false); } catch (e) { say(e.message, true); } };
+    $('e_cancel').onclick = showExpenses;
+    $('dlgBody').querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => { const e = expenses.find((x) => x.id == b.dataset.edit); $('e_id').value = e.id; $('e_date').value = e.date; $('e_cat').innerHTML = catOpts(e.category) + (CATS.includes(e.category) ? '' : `<option selected>${esc(e.category)}</option>`); $('e_desc').value = e.description; $('e_amt').value = e.amount_cents / 100; $('e_save').textContent = 'Save changes'; $('e_cancel').style.display = ''; }));
+    $('dlgBody').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { if (confirm('Delete this expense?')) { await api(`/api/owner/expenses?id=${b.dataset.del}`, { method: 'DELETE' }); await showExpenses(); load(false); } }));
+  }
+
+  async function showRecurring() {
+    const { recurring } = await api('/api/owner/recurring');
+    open('Recurring expenses', `<p class="sub">These fill in automatically every month or year — no need to re-enter them.</p><div class="fgrid"><label>Category<select id="r_cat">${catOpts()}</select></label><label>Description<input id="r_desc"></label><label>Amount ($)<input id="r_amt" type="number" step="0.01"></label>
+      <label>How often<select id="r_freq"><option value="monthly">Monthly</option><option value="annual">Annual</option></select></label><label>Day of month<input id="r_day" type="number" min="1" max="28" value="1"></label><label>Month (annual only)<input id="r_mon" type="number" min="1" max="12" value="1"></label>
+      <label>Starts<input id="r_start" type="date"></label><label>Ends (optional)<input id="r_end" type="date"></label></div>
+      <button class="primary" id="r_save" type="button">Add recurring expense</button><div id="dlgMsg" class="msg"></div>
+      <table class="t"><tr><th>Category</th><th>Description</th><th>When</th><th class="num">Amount</th><th></th></tr>${recurring.map((r) => `<tr><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td>${r.frequency === 'annual' ? `Yearly, ${MON[r.month - 1]} ${r.day_of_month}` : `Monthly, day ${r.day_of_month}`}${r.active ? '' : ' (paused)'}</td><td class="num">${money(r.amount_cents / 100)}</td><td class="num"><button class="ghost" data-tog="${r.id}">${r.active ? 'Pause' : 'Resume'}</button> <button class="ghost" data-del="${r.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">None yet.</td></tr>'}</table>`);
+    $('r_save').onclick = async () => { try { await api('/api/owner/recurring', { method: 'POST', body: JSON.stringify({ category: $('r_cat').value, description: $('r_desc').value, amount: $('r_amt').value, frequency: $('r_freq').value, day_of_month: $('r_day').value, month: $('r_mon').value, start_date: $('r_start').value, end_date: $('r_end').value }) }); await showRecurring(); load(false); } catch (e) { say(e.message, true); } };
+    $('dlgBody').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { if (confirm('Delete this recurring expense?')) { await api(`/api/owner/recurring?id=${b.dataset.del}`, { method: 'DELETE' }); await showRecurring(); load(false); } }));
+    $('dlgBody').querySelectorAll('[data-tog]').forEach((b) => (b.onclick = async () => { const r = recurring.find((x) => x.id == b.dataset.tog); await api(`/api/owner/recurring?id=${r.id}`, { method: 'PUT', body: JSON.stringify({ ...r, amount: r.amount_cents / 100, active: !r.active }) }); await showRecurring(); load(false); }));
+  }
+
+  async function showPriceLog() {
+    const { log } = await api('/api/owner/price-log');
+    open('Weekend price log', `<p class="sub">Log your weekend price and the similar-homes median whenever you check. The newest entry drives the Pricing Watch card.</p><div class="fgrid"><label>Stay from<input id="p_from" type="date"></label><label>Stay to<input id="p_to" type="date"></label><label>Your price, total ($)<input id="p_my" type="number"></label><label>Comp median, total ($)<input id="p_comp" type="number"></label><label>Note<input id="p_note"></label></div>
+      <button class="primary" id="p_save" type="button">Add entry</button><div id="dlgMsg" class="msg"></div>
+      <table class="t"><tr><th>Stay</th><th class="num">Yours</th><th class="num">Comp median</th><th class="num">Diff</th><th></th></tr>${log.map((l) => `<tr><td>${dShort(l.stay_from)}–${dShort(l.stay_to)}</td><td class="num">${money(l.my_price_cents / 100)}</td><td class="num">${money(l.comp_median_cents / 100)}</td><td class="num">${money((l.my_price_cents - l.comp_median_cents) / 100)}</td><td class="num"><button class="ghost" data-del="${l.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nothing logged yet.</td></tr>'}</table>`);
+    $('p_save').onclick = async () => { try { await api('/api/owner/price-log', { method: 'POST', body: JSON.stringify({ stay_from: $('p_from').value, stay_to: $('p_to').value, my_price: $('p_my').value, comp_median: $('p_comp').value, note: $('p_note').value }) }); await showPriceLog(); load(false); } catch (e) { say(e.message, true); } };
+    $('dlgBody').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { await api(`/api/owner/price-log?id=${b.dataset.del}`, { method: 'DELETE' }); await showPriceLog(); load(false); }));
+  }
+
+  function showImport() {
+    open('Import expenses (CSV)', `<p class="sub">Columns: <b>date, category, description, amount</b> (description optional). Dates like 2027-03-15 or 3/15/2027. Amounts like 1,250.00.</p><input id="i_file" type="file" accept=".csv,text/csv"><button class="primary" id="i_go" type="button">Import</button><div id="dlgMsg" class="msg"></div>`);
+    $('i_go').onclick = async () => {
+      const f = $('i_file').files[0]; if (!f) return say('Choose a CSV file first.', true);
+      try { const r = await api('/api/owner/import', { method: 'POST', raw: true, headers: { 'Content-Type': 'text/csv' }, body: await f.text() }); say(`Imported ${r.imported} expenses${r.skipped ? `, skipped ${r.skipped}: ${r.errors.join(' ')}` : '.'}`); load(false); } catch (e) { say(e.message, true); }
+    };
+  }
+
+  const OPENERS = { settings: showSettings, expenses: showExpenses, recurring: showRecurring, pricelog: showPriceLog, import: showImport };
+  document.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => OPENERS[b.dataset.open]().catch((e) => open('Something went wrong', `<p class="msg err">${esc(e.message)}</p>`))));
+  $('dlgClose').onclick = () => dlg.close();
+
+  /* ---------------- load + refresh ---------------- */
+  async function load(refresh) {
+    const btn = $('refreshBtn');
+    if (refresh) { btn.disabled = true; $('refreshTxt').textContent = 'Refreshing…'; }
+    try { render(await api(refresh ? '/api/owner/refresh' : '/api/owner/summary', { method: refresh ? 'POST' : 'GET' })); }
+    catch (e) { $('banners').innerHTML = `<div class="banner"><b>Can’t load the dashboard.</b> ${esc(e.message)}</div>`; $('updated').textContent = ''; }
+    finally { btn.disabled = false; $('refreshTxt').textContent = 'Refresh now'; }
+  }
+  $('refreshBtn').onclick = () => load(true);
+  load(false);
+})();
+</script>
 </body>
 </html>

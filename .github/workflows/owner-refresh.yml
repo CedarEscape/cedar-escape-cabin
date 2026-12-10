@@ -1,0 +1,23 @@
+name: Refresh owner dashboard data
+
+# Warms the owner dashboard's cached Hospitable data on weekday mornings (9 a.m. Eastern).
+# Two UTC slots cover daylight-saving time (13:00 UTC = 9 a.m. EDT, 14:00 UTC = 9 a.m. EST);
+# the endpoint skips the second run if the first already refreshed within 3 hours.
+# GitHub can start scheduled runs late, which is fine because the dashboard also refreshes
+# itself whenever it is opened with data older than 6 hours, and has a "Refresh now" button.
+
+on:
+  schedule:
+    - cron: "0 13 * * 1-5"
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call owner-refresh endpoint
+        # Reuses the same cron secret as the other scheduled jobs (see rewards-expire-holds.yml).
+        run: |
+          curl -sf -X POST "https://cedarescapecabin.com/api/cron/owner-refresh" \
+            -H "Authorization: Bearer ${{ secrets.MASSAGE_CRON_SECRET }}"

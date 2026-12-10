@@ -170,6 +170,14 @@ export function ratingSummary(reviews) {
   return { avg: Math.round((rated.reduce((a, b) => a + b, 0) / rated.length) * 10) / 10, count: rated.length };
 }
 
+// New bookings made in the last 7 days (by booking date), for the Monday recap.
+export function weeklyRecap(reservations, today) {
+  const from = addDays(today, -7);
+  const fresh = reservations.filter((r) => isGuest(r) && r.bookingDate && r.bookingDate >= from && r.bookingDate <= today);
+  return { from, bookings: fresh.length, nights: fresh.reduce((a, r) => a + r.nights, 0), net: Math.round(fresh.reduce((a, r) => a + r.netCents, 0) / 100),
+    stays: fresh.map((r) => ({ guest: r.guestName, checkIn: r.checkIn, nights: r.nights, channel: platformLabel(r.platform) })).sort((a, b) => a.checkIn.localeCompare(b.checkIn)) };
+}
+
 export function upcomingCheckIns(reservations, today, days) {
   const end = addDays(today, days);
   return reservations
@@ -305,6 +313,7 @@ export function buildSummary({ reservations, calendarDays, reviews, unsignedAgre
     profit: profitSnapshot(reservations, expenses, recurring, s, today),
     watchlist: { paperwork, checkins, discountReview: { total: discounts.total, count: discounts.count } },
     taxes: taxSummary(reservations, +today.slice(0, 4), today),
+    recap: weeklyRecap(reservations, today),
   };
 }
 

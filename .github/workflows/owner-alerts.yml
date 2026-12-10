@@ -1,0 +1,22 @@
+name: Owner urgent alerts
+
+# About every 30 minutes: (1) checks the public site is up, (2) asks the alerts endpoint to look for
+# urgent items (unsigned paperwork close to check-in, Hospitable unreachable, failed booking emails).
+# If the site is down this job fails, and GitHub emails the repository owner about the failed run.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Site is up
+        run: |
+          curl -sf -m 20 -o /dev/null https://cedarescapecabin.com/ || { sleep 20; curl -sf -m 20 -o /dev/null https://cedarescapecabin.com/; }
+          curl -sf -m 20 -o /dev/null https://cedarescapecabin.com/stay || { sleep 20; curl -sf -m 20 -o /dev/null https://cedarescapecabin.com/stay; }
+      - name: Check for urgent items
+        run: |
+          curl -sf -X POST "https://cedarescapecabin.com/api/cron/owner-alerts" \
+            -H "Authorization: Bearer ${{ secrets.MASSAGE_CRON_SECRET }}"

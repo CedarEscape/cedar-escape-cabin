@@ -135,6 +135,19 @@
   .real .v { font: 600 34px 'Playfair Display', serif; }
   .real .await { font: italic 500 17px 'Playfair Display', serif; padding: 10px; background: #F7F2E4; border-radius: 8px; margin: 8px 0; }
 
+  .cf-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 10px; }
+  .cf-sum > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+  .cf-sum span { font-size: 12px; } .cf-sum b { font: 600 22px 'Playfair Display', serif; } .cf-sum small { font-size: 11.5px; color: var(--muted); }
+  .pos { color: var(--good); } .neg { color: var(--warn); } .soft { color: var(--muted); }
+  .cf-head, details.cf > summary { display: grid; grid-template-columns: 56px 1fr 86px 86px 96px; gap: 10px; align-items: center; }
+  .cf-head { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  details.cf { border-bottom: 1px solid var(--line); } details.cf.now { background: #F4EEDC; border-radius: 8px; }
+  details.cf > summary { list-style: none; cursor: pointer; padding: 9px 4px; font-size: 14px; } details.cf > summary::-webkit-details-marker { display: none; }
+  .cfm { font-weight: 700; } .cfm i { font-size: 10px; font-style: normal; background: var(--gold); color: #2a2412; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+  .cfb { height: 10px; background: #E4DCC8; border-radius: 99px; overflow: hidden; } .cfb i { display: block; height: 100%; background: var(--forest); }
+  .cfn { text-align: right; font-weight: 700; } .cfn.muted { font-weight: 400; }
+  .cfd { padding: 4px 8px 12px 66px; max-width: 520px; }
+  .cfd .ex { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; font-size: 13.5px; }
   .wl { display: grid; gap: 10px; margin-top: 14px; }
   .wl details { background: #fff; border: 1px solid var(--line); border-radius: 10px; }
   .wl summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 12px 14px; font-weight: 700; }
@@ -215,6 +228,9 @@
     .m .bk { font-size: 0; }
     .pw { grid-template-columns: 1fr; }
     .tx .big { font-size: 28px; }
+    .cf-sum { grid-template-columns: 1fr 1fr; }
+    .cf-head, details.cf > summary { grid-template-columns: 38px 1fr 62px 62px 74px; gap: 6px; font-size: 12.5px; }
+    .cfd { padding-left: 12px; }
   }
 </style>
 </head>
@@ -243,6 +259,7 @@
   <div class="cols">
     <div class="stack">
       <section class="card" id="pace"></section>
+      <section class="card" id="cashflow"></section>
       <section class="card" id="profit"></section>
     </div>
     <div class="stack">
@@ -317,7 +334,7 @@
     const errs = Object.entries(s.meta.errors || {});
     if (errs.length) b.push(`<div class="banner info">Some Hospitable details are unavailable right now: ${errs.map(([k2]) => esc(k2)).join(', ')}.</div>`);
     $('banners').innerHTML = b.join('');
-    needs(s); kpis(s); pace(s); pricing(s); channels(s); profit(s); watch(s); taxes(s);
+    needs(s); kpis(s); pace(s); cashflow(s); pricing(s); channels(s); profit(s); watch(s); taxes(s);
   }
 
   function needs(s) {
@@ -363,6 +380,24 @@
       <div class="chart" style="height:${H + 22}px"><div class="yax" style="height:${H}px">${yax}</div>${bars}</div>
       <div class="xrow">${labs}</div>
       <div class="behind-note ${P.behindLabel ? '' : 'ok'}">${ic(P.behindLabel ? 'trend' : 'check')}<span>${P.behindLabel ? `<b>${esc(P.behindLabel)}</b> Focus on filling open nights and adjusting pricing.` : '<b>On pace.</b> No month is behind its typical pace.'}</span></div>`;
+  }
+
+  function cashflow(s) {
+    const C = s.cashflow;
+    if (!C.hasBills) { $('cashflow').innerHTML = `<h2>${ic('coins')} Monthly Cash Flow</h2><p class="sub">Add your monthly bills under <b>Recurring</b> and this card shows what is left over each month.</p>`; return; }
+    const cur = C.months.find((m) => m.status === 'current') || C.months.find((m) => m.status === 'future') || C.months[0];
+    const rows = C.months.map((m) => {
+      const settled = m.status !== 'future';
+      const cls = m.left >= 0 ? 'pos' : (settled ? 'neg' : 'soft');
+      const fill = m.bills > 0 ? Math.min(100, Math.round((m.booked / m.bills) * 100)) : 0;
+      const detail = m.lines.length ? m.lines.map((l) => `<div class="ex"><span>${esc(l.category)}</span><span>${Number.isInteger(l.amount) ? money(l.amount) : '$' + l.amount.toFixed(2)}</span></div>`).join('') : '<div class="muted" style="font-size:13px">No bills this month.</div>';
+      return `<details class="cf ${m.month === cur.month ? 'now' : ''}"><summary><span class="cfm">${MON[m.month - 1]}${m.status === 'current' ? ' <i>now</i>' : ''}</span><span class="cfb"><i style="width:${fill}%"></i></span><span class="cfn">${money(m.booked)}</span><span class="cfn muted">${money(m.bills)}</span><span class="cfn ${cls}">${m.left < 0 ? '−' : '+'}${money(Math.abs(m.left))}</span></summary><div class="cfd">${detail}<p class="muted" style="font-size:12px;margin:6px 0 0">${m.status === 'future' ? 'Booked so far, more may come in.' : m.status === 'current' ? 'Booked so far this month.' : 'Final for the month.'}${m.coverage != null ? ` Bookings cover ${m.coverage}% of the bills.` : ''}</p></div></details>`;
+    }).join('');
+    $('cashflow').innerHTML = `<h2>${ic('coins')} Monthly Cash Flow <span class="muted serif" style="font-size:20px">— ${C.year}</span></h2>
+      <p class="sub">What you keep from bookings, minus the month's bills. Tap a month to see its bills.</p>
+      <div class="cf-sum"><div><span class="muted">Bills this month (${MON[cur.month - 1]})</span><b>${money(cur.bills)}</b><small>book at least this to break even</small></div><div><span class="muted">${C.year} booked so far</span><b>${money(C.totals.booked)}</b></div><div><span class="muted">${C.year} bills</span><b>${money(C.totals.bills)}</b></div><div><span class="muted">Still to book to cover all ${C.year} bills</span><b class="${C.totals.left >= 0 ? 'pos' : ''}">${C.totals.left >= 0 ? 'Covered' : money(Math.abs(C.totals.left))}</b></div></div>
+      <div class="cf-head"><span>Month</span><span></span><span class="cfn">Booked</span><span class="cfn">Bills</span><span class="cfn">Left over</span></div>${rows}
+      <p class="muted" style="font-size:12.5px;margin:10px 0 0">Bookings count in the month of check-in, after booking-site fees and lodging tax. Payouts reach your bank a little later.</p>`;
   }
 
   function pricing(s) {

@@ -252,6 +252,26 @@ export function expandRecurring(recurring, from, to) {
   return out;
 }
 
+// Month-by-month: what you keep from bookings vs. the bills due that month (goal year).
+export function cashflow(reservations, expenses, recurring, settings, pace) {
+  const year = pace.year, cleaning = Number(settings.cleaning_cost) || 0;
+  const turnovers = new Array(12).fill(0);
+  for (const r of reservations.filter(isGuest)) if (+r.checkOut.slice(0, 4) === year) turnovers[+r.checkOut.slice(5, 7) - 1] += 1;
+  const months = pace.months.map((m, i) => {
+    const start = `${year}-${String(i + 1).padStart(2, '0')}-01`;
+    const end = addDays(i === 11 ? `${year + 1}-01-01` : `${year}-${String(i + 2).padStart(2, '0')}-01`, -1);
+    const items = [...expenses.filter((e) => e.date >= start && e.date <= end), ...expandRecurring(recurring, start, end)];
+    if (cleaning > 0 && turnovers[i] > 0) items.push({ category: 'Cleaning', description: `${turnovers[i]} turnovers`, amount_cents: Math.round(cleaning * 100) * turnovers[i] });
+    const byCat = {};
+    for (const e of items) { const k = (e.description && !e.description.startsWith('Auto:') ? e.description : e.category).replace(/ \(about\)$/, ''); byCat[k] = (byCat[k] || 0) + e.amount_cents; }
+    const lines = Object.entries(byCat).map(([category, c]) => ({ category, amount: Math.round(c) / 100 })).sort((a, b) => b.amount - a.amount);
+    const bills = lines.reduce((a, l) => a + l.amount, 0);
+    return { month: i + 1, status: m.status, booked: m.booked, target: m.target, bills: Math.round(bills * 100) / 100, left: Math.round((m.booked - bills) * 100) / 100, coverage: bills > 0 ? Math.round((m.booked / bills) * 100) : null, lines };
+  });
+  const sum = (k) => Math.round(months.reduce((a, m) => a + m[k], 0));
+  return { year, months, totals: { booked: sum('booked'), bills: sum('bills'), left: sum('left') }, hasBills: months.some((m) => m.bills > 0) };
+}
+
 export function profitSnapshot(reservations, expenses, recurring, settings, today) {
   const year = +today.slice(0, 4);
   const from = `${year}-01-01`;
@@ -314,6 +334,7 @@ export function buildSummary({ reservations, calendarDays, reviews, unsignedAgre
     watchlist: { paperwork, checkins, discountReview: { total: discounts.total, count: discounts.count } },
     taxes: taxSummary(reservations, +today.slice(0, 4), today),
     recap: weeklyRecap(reservations, today),
+    cashflow: cashflow(reservations, expenses, recurring, s, pace),
   };
 }
 

@@ -164,6 +164,21 @@
   .tx .sm { font-size: 13px; color: var(--muted); }
   .csvbtn { display: inline-block; background: var(--forest); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; }
 
+  /* Booking Targets: quiet reference card, collapsed by default */
+  .targets { margin-top: 18px; padding-top: 0; padding-bottom: 0; }
+  .targets > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 16px 0; }
+  .targets > details > summary::-webkit-details-marker { display: none; }
+  .targets > details > summary::after { content: '›'; margin-left: auto; font-size: 24px; color: var(--muted); transition: transform .15s; }
+  .targets > details[open] > summary::after { transform: rotate(90deg); }
+  .targets .t-title { font: 600 18px 'Playfair Display', serif; }
+  .targets .t-sub { color: var(--muted); font-size: 13.5px; display: block; font-family: inherit; font-weight: 400; margin-top: 2px; }
+  .targets .t-body { padding: 0 0 18px; }
+  .targets table.t { margin-top: 4px; }
+  .targets table.t th small { display: block; text-transform: none; letter-spacing: 0; font-size: 11px; }
+  .targets table.t td:not(:first-child), .targets table.t th:not(:first-child) { text-align: right; white-space: nowrap; }
+  .targets .t-notes { margin: 12px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+  .targets .t-notes li { padding: 2px 0; }
+
   .toolbar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
   .toolbar button { background: #fff; border: 1px solid var(--line); padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--forest); }
   .toolbar button:hover { background: #F6F1E2; }
@@ -207,6 +222,10 @@
     .hero-tools { margin-left: 0; width: 100%; }
     .updated { text-align: left; }
     .card { padding: 16px; border-radius: 12px; }
+    .targets table.t { font-size: 12.5px; }
+    .targets table.t td, .targets table.t th { padding: 7px 2px; }
+    .targets table.t th:not(:first-child) { white-space: normal; }
+    .targets table.t td:first-child { width: 24%; }
     /* Needs Action becomes a compact tap list, like the phone mockup */
     .acts { grid-template-columns: 1fr; gap: 0; margin-top: 10px; }
     .act { flex-direction: row; align-items: center; min-height: 0; padding: 12px 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
@@ -269,6 +288,7 @@
     </div>
   </div>
   <section class="card taxes" id="taxes"></section>
+  <section class="card targets" id="targets"></section>
 
   <div class="toolbar">
     <button type="button" data-open="expenses">Expenses</button>
@@ -550,6 +570,36 @@
   }
   $('refreshBtn').onclick = () => load(true);
   load(false);
+})();
+</script>
+
+<script>
+/* Booking Targets card: static reference values. Edit TARGETS below to change the numbers. */
+(() => {
+  const TARGETS = {
+    title: 'Booking Targets — 2027',
+    subtitle: 'Where a booking needs to land to stay on pace',
+    columns: ['$85k “made something”', '$100k goal'],
+    rows: [
+      { stay: 'Weekend (2 nights)', c85: [1450, 1115], c100: [1900, 1450] },
+      { stay: 'Weekday (2 nights)', c85: [1100, 845], c100: [1450, 1100] },
+      { stay: 'Holiday (3 nights)', c85: [3800, 2900], c100: [3800, 2900] },
+    ],
+    notes: [
+      '“Guest pays” = the Airbnb total a guest sees (taxes + fees included). Use it to eyeball listing prices.',
+      '“Payout” = what lands in my account before the $250 cleaner. Works for any channel.',
+      'Assumes ~50 more 2-night bookings in 2027 + holidays selling at holiday rates.',
+    ],
+  };
+  const el = document.getElementById('targets');
+  if (!el) return;
+  const m = (n) => '$' + n.toLocaleString('en-US');
+  const cell = (v) => `${m(v[0])} / ${m(v[1])}`;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  el.innerHTML = `<details><summary><span class="t-title">${esc(TARGETS.title)}<span class="t-sub">${esc(TARGETS.subtitle)}</span></span></summary>
+    <div class="t-body"><table class="t"><thead><tr><th>Stay</th>${TARGETS.columns.map((c) => `<th>${esc(c)}<small>guest pays / payout</small></th>`).join('')}</tr></thead>
+    <tbody>${TARGETS.rows.map((r) => `<tr><td>${esc(r.stay)}</td><td>${cell(r.c85)}</td><td>${cell(r.c100)}</td></tr>`).join('')}</tbody></table>
+    <ul class="t-notes">${TARGETS.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></details>`;
 })();
 </script>
 </body>

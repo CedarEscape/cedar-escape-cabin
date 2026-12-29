@@ -282,7 +282,7 @@ def five_page(d):
 # ----------------------------------------------------------------------------------
 ACCENTS = {   # accent, deeper accent (text on ivory), soft tint (panels)
  'holiday': ('#8A2A3F', '#6E1D31', '#F5E8E6'),   # mulled-wine / cranberry
- 'winter':  ('#5C7C99', '#3F5B76', '#E8EEF3'),   # muted frosted blue
+ 'winter':  ('#55748F', '#3F5B76', '#E8EEF3'),   # muted frosted blue
  'spring':  ('#7E9A7B', '#587556', '#EBF0E6'),   # sage / blush
  'summer':  ('#C0674A', '#9A4A31', '#F7E9E1'),   # terracotta / coral
 }

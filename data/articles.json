@@ -105,6 +105,27 @@
       "cta": "Read the Edition",
       "image_large": "images/guides/five-winter-hero-1600.jpg",
       "hub_blurb": "December happenings, holiday traditions, and reasons to explore the Shenandoah Valley."
+    },
+    {
+      "slug": "valley-edit-fresh-start-2027",
+      "title": "A Fresh Start in the Valley: January Happenings Near Massanutten",
+      "subtitle": "January happenings & local favorites in the Shenandoah Valley",
+      "collection": "valley-edit",
+      "description": "Discover January 2027 events near Massanutten, including HeART & SOUL WinterFest, snow tubing, PHILADANCO!, Skyline Drive views, and Luray Caverns.",
+      "image": "images/guides/valley-jan-hero-800.jpg",
+      "imageAlt": "Snow-dusted Blue Ridge mountains and a bare winter tree under a bright blue sky in Shenandoah National Park",
+      "tag": "Edition 03 · January 2027",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "seasonal": "winter",
+      "status": "draft",
+      "built": "valley",
+      "source": "data/valley/2027-01-fresh-start.json",
+      "card_title": "A Fresh Start in the Valley",
+      "card_blurb": "January happenings near Massanutten, including winter festivals, long mountain views, and cozy local favorites.",
+      "cta": "Read the Edition",
+      "image_large": "images/guides/valley-jan-hero-1600.jpg",
+      "hub_blurb": "January happenings, winter views, and easy ways to begin the year in the Shenandoah Valley."
     }
   ],
   "listing_banner": {

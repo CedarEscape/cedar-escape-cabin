@@ -1,0 +1,320 @@
+{
+  "slug": "valley-edit-fresh-start-2027",
+  "title": "A Fresh Start in the Valley: January Happenings Near Massanutten",
+  "seo_title": "January 2027 Events Near Massanutten | The Valley Edit",
+  "h1": "A Fresh Start in the Valley",
+  "subtitle": "January Happenings & Local Favorites in the Shenandoah Valley",
+  "edition": {
+    "month": "Jan",
+    "year": "2027",
+    "label": "January 2027 Edition",
+    "number": "03"
+  },
+  "season": "winter",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "hero": {
+    "src": "images/guides/valley-jan-hero-1600.jpg",
+    "src_small": "images/guides/valley-jan-hero-800.jpg",
+    "alt": "Snow-dusted Blue Ridge mountains and a bare winter tree under a bright blue sky in Shenandoah National Park",
+    "position": "70% 50%"
+  },
+  "intro": [
+    "January arrives quietly in the Shenandoah Valley. The decorations come down, the ridgelines sharpen, and the whole valley seems to take a breath.",
+    "It's a good month to begin again. Jump into an icy pool on New Year's Day, spend a weekend with live music on the mountain, paint something for the first time, or simply take the long way home for the view.",
+    "Here's what we're looking forward to as the new year begins."
+  ],
+  "toc": {
+    "title": "In This Edition",
+    "lead": "Your guide to the best of January in and around Massanutten.",
+    "items": [
+      {
+        "id": "upcoming-events",
+        "label": "Upcoming Events",
+        "desc": "Dates worth saving",
+        "icon": "calendar"
+      },
+      {
+        "id": "in-season",
+        "label": "In Season",
+        "desc": "Bare trees and the year's longest views",
+        "icon": "leaf"
+      },
+      {
+        "id": "featured-experience",
+        "label": "Featured Experience",
+        "desc": "An underground escape from the cold",
+        "icon": "star"
+      },
+      {
+        "id": "eat-sip-sweet",
+        "label": "Eat, Sip & Something Sweet",
+        "desc": "Three places to warm up downtown",
+        "icon": "cup"
+      },
+      {
+        "id": "worth-the-detour",
+        "label": "Worth the Detour",
+        "desc": "Try something new with your hands",
+        "icon": "pin"
+      },
+      {
+        "id": "plan-ahead",
+        "label": "Plan Ahead",
+        "desc": "A preview of February",
+        "icon": "binoculars"
+      }
+    ]
+  },
+  "events": {
+    "kicker": "Upcoming Events",
+    "title": "Put It on Your Calendar",
+    "items": [
+      {
+        "month": "Jan",
+        "day": "1",
+        "title": "New Year's Plunge",
+        "time": "9–10 AM",
+        "place": "Westover Pool, Harrisonburg",
+        "desc": "Start the year with a pirate-themed cold plunge, then warm up in the dome-covered pool. The outdoor plunge is for ages 12 and up, with an indoor Cannonball Splash for ages 3–11. Registration required.",
+        "link": {
+          "label": "Details & registration",
+          "url": "https://www.harrisonburgva.gov/new-year-plunge"
+        }
+      },
+      {
+        "month": "Jan",
+        "day": "7",
+        "title": "HeART & SOUL WinterFest",
+        "time": "January 7–10",
+        "place": "Massanutten Resort",
+        "desc": "Four days of live comedy, bands, DJs, hip-hop karaoke, and a snow tubing day, all in celebration of culture, community, and good times on the mountain.",
+        "link": {
+          "label": "Festival schedule",
+          "url": "https://www.massresort.com/events/heart-and-soul/"
+        }
+      },
+      {
+        "month": "Jan",
+        "day": "8",
+        "title": "First Fridays of the Valley",
+        "time": "5–7 PM",
+        "place": "City Hall, 409 S. Main St., Harrisonburg",
+        "desc": "With New Year's Day landing on the first Friday, January's art night moves to the 8th. City Hall is one of dozens of venues that take part in this Valley-wide tradition.",
+        "link": {
+          "label": "First Fridays details",
+          "url": "https://www.harrisonburgva.gov/first-fridays"
+        }
+      },
+      {
+        "month": "Jan",
+        "day": "15",
+        "title": "MLK Weekend Snow Tubing",
+        "time": "January 15–18",
+        "place": "Family Adventure Park, Massanutten Resort",
+        "desc": "Take on a 900-foot hill with a conveyor lift back to the top. Sessions after 5 PM add neon lights and music. Weekend sessions can sell out, so book online and check conditions first.",
+        "link": {
+          "label": "Hours & tickets",
+          "url": "https://www.massresort.com/play/snow-tubing/"
+        }
+      },
+      {
+        "month": "Jan",
+        "day": "22",
+        "title": "PHILADANCO!",
+        "time": "7:30 PM",
+        "place": "Forbes Center Mainstage Theatre, JMU",
+        "desc": "The Philadelphia Dance Company, founded in 1970, brings its celebrated athleticism and stage presence to Harrisonburg for one night only.",
+        "link": {
+          "label": "Tickets & details",
+          "url": "https://jmuforbescenter.com/events/2027/01/22-philadanco.shtml"
+        }
+      },
+      {
+        "month": "Jan",
+        "day": "23",
+        "title": "Superhero Party",
+        "time": "3–5 PM",
+        "place": "Community Activities Center, Harrisonburg",
+        "desc": "Capes encouraged. Kids ages 3–11 and their grown-ups can enjoy games, crafts, music, and an inflatable obstacle course. Space is limited to 50 children.",
+        "link": {
+          "label": "Official event link",
+          "url": "https://www.harrisonburgva.gov/superhero-party"
+        }
+      }
+    ]
+  },
+  "in_season": {
+    "kicker": "In Season",
+    "title": "The Long View",
+    "lead": "The leaves are gone. That's the best part.",
+    "chip": "Text SHENALERTS to 888777",
+    "chip_label": "Before you go: road alerts",
+    "body": [
+      "January is when Shenandoah National Park opens up. With bare branches and clear, cold air, overlooks reach farther and trails reveal views that stay hidden the rest of the year.",
+      "It's quieter, too. Fewer visitors means a better chance of spotting deer, foxes, and birds, and of having an overlook all to yourself.",
+      "Skyline Drive stays open through the winter unless snow or ice closes it, which can take several days to clear. Check the park's alerts before you leave, fill the tank, and watch for icy patches on shaded curves.",
+      "Most services close for the season, so bring layers, water, and snacks. If you plan to hike, pack traction for your boots."
+    ],
+    "link": {
+      "label": "Plan a winter visit",
+      "url": "https://www.nps.gov/shen/planyourvisit/winter.htm"
+    },
+    "image": {
+      "src": "images/guides/valley-jan-skyline-900.jpg",
+      "alt": "Skyline Drive curving toward snow-dusted Stony Man Mountain in Shenandoah National Park",
+      "caption": "Stony Man, Shenandoah National Park"
+    }
+  },
+  "featured": {
+    "kicker": "Featured Experience",
+    "title": "Go Underground",
+    "event": "A Winter Day at Luray Caverns",
+    "facts": [
+      {
+        "icon": "calendar",
+        "text": "Open every day of the year"
+      },
+      {
+        "icon": "clock",
+        "text": "Allow 2–3 hours"
+      },
+      {
+        "icon": "pin",
+        "text": "Luray, Virginia"
+      }
+    ],
+    "body": [
+      "When the forecast won't cooperate, head somewhere the weather can't follow.",
+      "Luray Caverns holds steady at 54°F all year, and the humidity makes it feel closer to 65. On a January afternoon, that's practically a tropical vacation.",
+      "The self-guided walk takes a little over an hour, past still pools and towering stone formations. The caverns say a stalactite grows about one inch every 120 years, which has a way of putting New Year's resolutions in perspective.",
+      "The route is paved and step-free, and general admission also includes the Car & Carriage Caravan Museum, Toy Town Junction, and Shenandoah Heritage Village."
+    ],
+    "why": "It's a rain-or-shine outing that works for grandparents, toddlers, and everyone in between, and it's one of the valley's true originals.",
+    "close": "Winter hours are shorter, so check the day's closing time and start early.",
+    "link": {
+      "label": "Plan your visit",
+      "url": "https://luraycaverns.com/"
+    },
+    "image": {
+      "src": "images/guides/valley-jan-luray-1000.jpg",
+      "alt": "Golden stalactites and stalagmites inside Luray Caverns in Luray, Virginia",
+      "caption": "Inside Luray Caverns"
+    },
+    "stamp": {
+      "month": "Always",
+      "day": "54°"
+    }
+  },
+  "eat": {
+    "kicker": "Eat, Sip & Something Sweet",
+    "title": "A Little Taste of January",
+    "lead": "Cold mornings call for hot coffee and nowhere to be.",
+    "vendors_intro": "Three downtown Harrisonburg favorites for warming up:",
+    "vendors": [
+      "Magpie Diner for breakfast and brunch",
+      "Black Sheep Coffee for a mid-morning refuel",
+      "Bella Luna Wood-Fired Pizza for dinner"
+    ],
+    "body": [
+      "Magpie serves breakfast and lunch Tuesday through Friday, plus weekend brunch in a former 1950s tire service station. Bella Luna's wood-fired pizza and handmade pasta make an easy group dinner.",
+      "Visiting on a Saturday? The Harrisonburg Farmers Market runs all winter, from 9 AM–1 PM, so you can pick up something local for the cabin kitchen."
+    ],
+    "tip": "Order dessert. Resolutions can start when you get home.",
+    "image": {
+      "src": "images/guides/valley-jan-downtown-900.jpg",
+      "alt": "Downtown Harrisonburg on a winter night, with lights strung through the trees along Main Street",
+      "caption": "Downtown Harrisonburg"
+    }
+  },
+  "detour": {
+    "kicker": "Worth the Detour",
+    "title": "Learn Something New at Friendly City Clay",
+    "lead": "Skip the resolution. Make something instead.",
+    "badge": "Cedar Escape Local Partner",
+    "chip": "Jan 23 · 5–7 PM · Pet Portraits with JB Koehler",
+    "body": [
+      "A new year is a fine excuse to be a beginner, and Friendly City Clay & Art Center in Harrisonburg is a welcoming place to do it.",
+      "On Saturday, January 23, learn to paint a custom portrait of your favorite pet on paper, canvas, or even a repurposed vinyl record. The following Saturday, January 30, from 1–4 PM, try Weaving in the Round with Kelsey Kauffman.",
+      "Both workshops are for ages 16 and up, with materials included in the listed price.",
+      "Friendly City Clay is one of Cedar Escape's local experience partners, with a guest benefit available on eligible scheduled workshops."
+    ],
+    "note": "Workshop availability and discount eligibility should be confirmed before booking.",
+    "link": {
+      "label": "Explore workshops",
+      "url": "https://www.friendlycityclay.com/current-classes"
+    },
+    "image": {
+      "src": "images/guides/five-clay-900.jpg",
+      "alt": "People shaping pottery on wheels during a workshop",
+      "caption": "Friendly City Clay workshop"
+    }
+  },
+  "ahead": {
+    "kicker": "Plan Ahead",
+    "title": "February Is Closer Than You Think",
+    "lead": "Long weekends and little reasons to celebrate are just around the corner. Here are a few dates worth putting on your calendar.",
+    "items": [
+      {
+        "when": "February 12–15",
+        "month": "Feb",
+        "day": "12",
+        "title": "Presidents' Day Weekend",
+        "desc": "A long weekend made for the mountain, with skiing and snow tubing at Massanutten as conditions allow. Book tubing sessions early.",
+        "link": {
+          "label": "Tubing tickets",
+          "url": "https://www.massresort.com/play/snow-tubing/"
+        }
+      },
+      {
+        "when": "February 13 · 4:30–6 PM",
+        "month": "Feb",
+        "day": "13",
+        "title": "Sweetheart Dance",
+        "desc": "Kids ages 3–11 and their grown-ups get dressed up for music and refreshments at Harrisonburg's Community Activities Center. Register by February 5.",
+        "link": {
+          "label": "Event details",
+          "url": "https://www.harrisonburgva.gov/sweetheart-dance"
+        }
+      },
+      {
+        "when": "Opens February 26",
+        "month": "Feb",
+        "day": "26",
+        "title": "Anastasia: The Musical",
+        "desc": "A sweeping journey from imperial Russia to 1920s Paris, on the Forbes Center Mainstage on select dates through March 7.",
+        "link": {
+          "label": "Tickets & details",
+          "url": "https://jmuforbescenter.com/events/2027/02/26-anastasia.shtml"
+        }
+      }
+    ],
+    "next": "Our next edition of The Valley Edit arrives in February with more reasons to linger in the Shenandoah Valley."
+  },
+  "closing": {
+    "eyebrow": "Your Mountain Home Base",
+    "title": "Make Room for More Memories",
+    "body": [
+      "The best way to start a year might be to slow down for a few days of it.",
+      "After cold-air overlooks, underground wonders, and one more run down the tubing hill, return to Cedar Escape, a spacious five-bedroom retreat inside Massanutten Resort.",
+      "Settle in for a movie, enjoy the game room, soak in the hot tub, or simply make time to be together.",
+      "Because sometimes the best part of a getaway is having nowhere else you need to be."
+    ],
+    "cta": "Explore Cedar Escape & Book Direct to Save on Fees",
+    "cta_url": "https://cedarescapecabin.com/",
+    "images": [
+      {
+        "src": "images/hot-tub-dusk.jpg",
+        "alt": "Private hot tub on the deck at Cedar Escape glowing at dusk with the woods beyond",
+        "position": "62% 50%"
+      },
+      {
+        "src": "images/movie-room-blanket.jpg",
+        "alt": "Movie room at Cedar Escape with a Cedar Escape blanket draped over a leather recliner",
+        "position": "52% 50%"
+      }
+    ]
+  },
+  "disclaimer": "The Valley Edit is a seasonal editorial collection presented by Cedar Escape. Event details and schedules may change; check the linked organizer pages before attending.",
+  "credits": "Destination photos are used under their free licenses and were resized or cropped: “Mountain View” by Shenandoah National Park, National Park Service (<a href=\"https://commons.wikimedia.org/wiki/File:Mountain_View_(12224731355).jpg\" target=\"_blank\" rel=\"noopener\">public domain</a>); “Stony Man from Hughes River Gap” by Acroterion (<a href=\"https://commons.wikimedia.org/wiki/File:Stony_Man_from_Hughes_River_Gap_SNP_VA1.jpg\" target=\"_blank\" rel=\"noopener\">photo</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>); Luray Caverns formations by Famartin (<a href=\"https://commons.wikimedia.org/wiki/File:2018-04-28_15_53_04_Rock_formations_within_Luray_Caverns_in_Luray,_Page_County,_Virginia.jpg\" target=\"_blank\" rel=\"noopener\">photo</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>); “Downtown Harrisonburg, VA, during a winter night” by Sdkb (<a href=\"https://commons.wikimedia.org/wiki/File:Downtown_Harrisonburg,_VA,_during_a_winter_night.jpg\" target=\"_blank\" rel=\"noopener\">photo</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>). Destination photos were taken in earlier years. The Cedar Escape photos show the actual property."
+}

@@ -289,7 +289,11 @@
         }
       }
     ],
-    "next": "Our next edition of The Valley Edit arrives in January with more winter favorites from around the Shenandoah Valley."
+    "next": "Our next edition of The Valley Edit arrives in January with more winter favorites from around the Shenandoah Valley.",
+    "next_link": {
+      "text": "arrives in January",
+      "url": "/guides/valley-edit-fresh-start-2027"
+    }
   },
   "closing": {
     "eyebrow": "Your Mountain Home Base",

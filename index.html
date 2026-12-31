@@ -1162,6 +1162,36 @@
     .promo-popup-headline { font-size: 27px; }
     .promo-popup-frame { padding: 28px 20px 22px; }
   }
+
+  /* ---------- GOOGLE REVIEWS ---------- */
+  .g-reviews { background: var(--cream); padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+  .g-head { margin: 0 auto 30px; text-align: center; }
+  .g-head h2 { margin-top: 0; }
+  .g-head p { margin-top: 10px; }
+  .g-track { list-style: none; margin: 0; padding: 4px 0 8px; display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: start; }
+  .g-card { background: #FFFDF8; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 24px 24px 20px; display: flex; flex-direction: column; min-width: 0; }
+  .g-stars { color: var(--gold); letter-spacing: 3px; font-size: 16px; line-height: 1; }
+  .g-text { margin: 14px 0 10px; font-size: 15.5px; line-height: 1.65; color: #3d382f; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .g-card.open .g-text { display: block; }
+  .g-more { visibility: hidden; align-self: flex-start; background: none; border: 0; padding: 4px 0; font: 500 13.5px 'DM Sans', sans-serif; color: var(--brown); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .g-more.show { visibility: visible; }
+  .g-foot { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .g-name { font-weight: 700; font-size: 15px; color: var(--forest-deep); }
+  .g-src { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: #55503f; white-space: nowrap; }
+  .g-mark { width: 17px; height: 17px; flex: none; }
+  .g-all { text-align: center; margin-top: 20px; font-size: 14.5px; }
+  .g-all a { color: var(--forest-deep); text-underline-offset: 4px; text-decoration-color: var(--gold); }
+  @media (max-width: 859px) {
+    .g-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -32px; padding: 4px 32px 12px; scroll-padding: 0 32px; scrollbar-width: none; }
+    .g-track::-webkit-scrollbar { display: none; }
+    .g-card { flex: 0 0 min(84%, 360px); scroll-snap-align: start; padding: 22px 20px 18px; }
+  }
+
+  /* ---------- LISTING LINKS (footer) ---------- */
+  .foot-listings { padding-top: 22px; font-size: 13.5px; color: rgba(250,246,238,0.62); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  .foot-listings a { color: rgba(250,246,238,0.82); padding: 6px 0; }
+  .foot-bottom { padding-top: 14px; }
+  @media (max-width: 600px) { .foot-listings span { flex-basis: 100%; } }
 </style>
 <!-- SEO (added Oct 2026) -->
 <link rel="canonical" href="https://cedarescapecabin.com/">
@@ -1413,6 +1443,50 @@
   </div>
 </section>
 
+<!-- Google reviews: wording copied exactly from the Google listing; update by hand -->
+<section class="g-reviews" id="google-reviews" aria-labelledby="g-title">
+  <div class="wrap">
+    <div class="section-head g-head">
+      <h2 id="g-title">What Guests Are Saying</h2>
+      <p>Recent Google reviews from Cedar Escape guests</p>
+    </div>
+    <ul class="g-track" tabindex="0" aria-label="Google reviews">
+      <li class="g-card">
+        <div class="g-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="g-text">What a wonderful weekend. From the moment we opened the door we felt all the love that was put into this place. All the kids could say when we walked in and throughout the house was "ooohhh" and "ahhhhh". We loved how the house was stocked with seasonings, paper products, and hand soap in the bathrooms (we normally dont see that in vacation homes!!). We felt like we were walking into a home versus a "hotel-like" house. Can't wait to book again!</p>
+        <button class="g-more" type="button" aria-expanded="false">Read full review</button>
+        <div class="g-foot"><span class="g-name">Sholanda R.</span><span class="g-src"><svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google review</span></div>
+      </li>
+      <li class="g-card">
+        <div class="g-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="g-text">Staying at Cedar Escape Massanutten was an absolute highlight of our trip to Massanutten Resort! The location could not be better for accessing all the resort amenities, and the home itself was impeccably clean, spacious, and wonderfully family-friendly (having a high chair provided was a huge plus for families with little ones).&nbsp;&hellip;</p>
+        <a class="g-more show" href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener">Read the rest on Google</a>
+        <div class="g-foot"><span class="g-name">Marcus S.</span><span class="g-src"><svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google review</span></div>
+      </li>
+      <li class="g-card">
+        <div class="g-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="g-text">We truly enjoyed our stay at your charming place. It was wonderfully clean and exceptionally child-friendly, which made our family trip so much more relaxed. The atmosphere was very welcoming, and we appreciated the thoughtful touches throughout. We felt very much at home during our visit. We look forward to the possibility of returning in the future.</p>
+        <button class="g-more" type="button" aria-expanded="false">Read full review</button>
+        <div class="g-foot"><span class="g-name">Alonje S.</span><span class="g-src"><svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google review</span></div>
+      </li>
+    </ul>
+    <p class="g-all"><a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener">See all reviews on Google</a></p>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.g-card').forEach(function(card){
+    var text = card.querySelector('.g-text'), btn = card.querySelector('button.g-more');
+    if (!btn) return;
+    function check(){ if (!card.classList.contains('open')) btn.classList.toggle('show', text.scrollHeight > text.clientHeight + 2); }
+    check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+    btn.addEventListener('click', function(){
+      var open = card.classList.toggle('open');
+      btn.textContent = open ? 'Show less' : 'Read full review';
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+</script>
+
 <section>
   <div class="wrap">
     <div class="section-head" style="margin:0 auto 40px;text-align:center;">
@@ -1549,36 +1623,6 @@ We’re already planning a trip back this winter to experience the skiing. I hav
         <div class="who">Verified direct guest — July 2026</div>
       </div>
       <!-- REVIEWS:CARDS:END -->
-      <div class="review-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="stars">★★★★★</div>
-          <a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener" style="font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:0.04em;color:rgba(250,246,238,0.55);border:1px solid rgba(250,246,238,0.25);border-radius:2px;padding:2px 7px;text-decoration:none;">via Google</a>
-        </div>
-        <p class="quote quote-clamp">We truly enjoyed our stay at your charming place. It was wonderfully clean and exceptionally child-friendly, which made our family trip so much more relaxed. The atmosphere was very welcoming, and we appreciated the thoughtful touches throughout. We felt very much at home during our visit. We look forward to the possibility of returning in the future.</p>
-        <button class="review-toggle" type="button">Read full review</button>
-        <div class="who">Alonje S. — Google review</div>
-      </div>
-      <div class="review-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="stars">★★★★★</div>
-          <a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener" style="font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:0.04em;color:rgba(250,246,238,0.55);border:1px solid rgba(250,246,238,0.25);border-radius:2px;padding:2px 7px;text-decoration:none;">via Google</a>
-        </div>
-        <p class="quote quote-clamp">Staying at Cedar Escape Massanutten was an absolute highlight of our trip! The home was impeccably clean, spacious, and wonderfully family-friendly, with 5 large bedrooms giving our group of nine plenty of room to spare. The theater room, full game room, and VR setup made for unforgettable memories — we will definitely book another stay!</p>
-        <a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener" class="review-link">Read full review on Google</a>
-        <div class="who">Marcus S. — Google review</div>
-      </div>
-      <div class="review-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="stars">★★★★★</div>
-          <a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener" style="font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:0.04em;color:rgba(250,246,238,0.55);border:1px solid rgba(250,246,238,0.25);border-radius:2px;padding:2px 7px;text-decoration:none;">via Google</a>
-        </div>
-        <p class="quote quote-clamp">What a wonderful weekend. From the moment we opened the door we felt all the love that was put into this place. All the kids could say when we walked in and throughout the house was "ooohhh" and "ahhhhh". We loved how the house was stocked with seasonings, paper products, and hand soap in the bathrooms (we normally dont see that in vacation homes!!). We felt like we were walking into a home versus a "hotel-like" house. Can't wait to book again!</p>
-        <button class="review-toggle" type="button">Read full review</button>
-        <div class="who">Sholanda R. — Google review</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:26px;">
-      <a href="https://g.page/r/Cb2bDoAfVzKJEAE" target="_blank" rel="noopener" style="font-family:'DM Sans',sans-serif;font-size:12.5px;color:rgba(250,246,238,0.6);text-decoration:underline;">See all reviews on Google</a>
     </div>
   </div>
 </div>
@@ -1687,6 +1731,12 @@ We’re already planning a trip back this winter to experience the skiing. I hav
           <li><a href="https://www.facebook.com/share/19CkRSmUca/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-listings">
+      <span>Also find Cedar Escape on:</span>
+      <a href="https://www.airbnb.com/rooms/1748647984114262139" target="_blank" rel="noopener">Airbnb</a>
+      <a href="https://www.vrbo.com/5429406" target="_blank" rel="noopener">Vrbo</a>
+      <a href="https://www.booking.com/hotel/us/cedar-retreat.html" target="_blank" rel="noopener">Booking.com</a>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Cedar Escape · Massanutten Resort, VA</span>

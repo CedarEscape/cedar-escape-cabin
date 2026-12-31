@@ -1,0 +1,106 @@
+name: Publish scheduled travel guide
+
+# Publishes one finished guide on Tuesday, January 12, 2027 at 9:00 AM Eastern (14:00 UTC).
+# The guide waits on the branch scheduled/massanutten-with-kids, which is not part of the live site.
+# GitHub can start scheduled jobs late, so the first runs start early and wait for 9:00, and later
+# runs are backups. Once the guide is published, every later run does nothing.
+# "Run workflow" by hand is a rehearsal by default: it builds and checks everything but publishes nothing.
+
+on:
+  schedule:
+    - cron: "11 13 12 1 *"
+    - cron: "33 13 12 1 *"
+    - cron: "49 13 12 1 *"
+    - cron: "3 14 12 1 *"
+    - cron: "18 14 12 1 *"
+    - cron: "41 14 12 1 *"
+    - cron: "23 15 12 1 *"
+    - cron: "23 17 12 1 *"
+    - cron: "23 20 12 1 *"
+  workflow_dispatch:
+    inputs:
+      publish_now:
+        description: "Type PUBLISH to put the guide live immediately. Leave blank for a rehearsal."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled-guide
+  cancel-in-progress: false
+
+env:
+  SLUG: massanutten-with-kids
+  HOLD: scheduled/massanutten-with-kids
+  PUBLISH_AT: "2027-01-12T14:00:00Z"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Wait for the publication time
+        id: gate
+        env:
+          TYPED: ${{ inputs.publish_now }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$TYPED" = "PUBLISH" ]; then echo "mode=publish" >> "$GITHUB_OUTPUT"; else echo "mode=rehearse" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
+          if [ "$(date -u +%Y-%m-%d)" != "2027-01-12" ]; then echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0; fi
+          wait=$(( $(date -u -d "$PUBLISH_AT" +%s) - $(date -u +%s) ))
+          if [ "$wait" -gt 0 ]; then echo "Waiting $wait seconds"; sleep "$wait"; fi
+          echo "mode=publish" >> "$GITHUB_OUTPUT"
+
+      - name: Get the site
+        if: steps.gate.outputs.mode != 'skip'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Get the waiting guide
+        if: steps.gate.outputs.mode != 'skip'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HOLD }}
+          path: .hold
+
+      - name: Build, check and publish
+        if: steps.gate.outputs.mode != 'skip'
+        env:
+          MODE: ${{ steps.gate.outputs.mode }}
+        run: |
+          set -euo pipefail
+          mv .hold "$RUNNER_TEMP/hold"
+          git config user.name "cedar-escape-bot"
+          git config user.email "actions@github.com"
+          for try in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main && git clean -fdq
+            python3 scripts/publish_scheduled.py "$RUNNER_TEMP/hold"
+            if [ -z "$(git status --porcelain)" ]; then echo "Nothing to publish; already live."; break; fi
+            test -s "guides/$SLUG.html"
+            grep -q "/guides/$SLUG" guides.html && grep -q "guides/$SLUG<" sitemap.xml
+            changed="$(git status --porcelain -- guides | grep -v "guides/$SLUG.html" || true)"
+            if [ -n "$changed" ]; then echo "Another guide changed, stopping:"; echo "$changed"; exit 1; fi
+            git add -A && git status --short
+            if [ "$MODE" = "rehearse" ]; then echo "REHEARSAL OK: nothing was published."; exit 0; fi
+            git commit -q -m "Publish scheduled guide: Massanutten with Kids"
+            if git push origin HEAD:main; then break; fi
+            if [ "$try" = 4 ]; then exit 1; fi
+            sleep 10
+          done
+
+      - name: Confirm it is live
+        if: steps.gate.outputs.mode == 'publish'
+        run: |
+          for i in $(seq 1 40); do
+            if curl -s -m 20 "https://cedarescapecabin.com/guides/$SLUG?check=$i" | grep -q "guides/$SLUG\"" \
+               && curl -s -m 20 "https://cedarescapecabin.com/guides?check=$i" | grep -q "/guides/$SLUG"; then
+              echo "LIVE at $(TZ=America/New_York date)"; exit 0
+            fi
+            sleep 15
+          done
+          echo "Published to GitHub but not visible on the live site"; exit 1

@@ -26,7 +26,7 @@
   <p id="rwBonusLine" style="color:#4b453b;font-size:16px;">You've earned your signup bonus.</p>
   <a href="rewards-dashboard.html" class="btn btn-gold" style="margin-top:26px;">Go to my dashboard →</a>
 </div>
-<footer><div class="wrap"><div class="foot-bottom"><span>© 2026 Cedar Escape · Massanutten Resort, VA</span></div></div></footer>
+<footer><div class="wrap"><div class="foot-bottom"><span>© 2027 Cedar Escape · Massanutten Resort, VA</span></div></div></footer>
 <script>
   fetch('/api/rewards/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     if (data) document.getElementById('rwBonusLine').textContent = "You've earned " + Number(data.balance).toLocaleString() + " points just for joining.";
